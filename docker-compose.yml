@@ -1,0 +1,62 @@
+services:
+  yugabyte:
+    image: yugabytedb/yugabyte:latest
+    command: >
+      bin/yugabyted start
+      --background=false
+      --master_flags=ysql_yb_enable_advisory_locks=true
+      --tserver_flags=ysql_yb_enable_advisory_locks=true
+    ports:
+      - "5433:5433"   # YSQL (Postgres-compatible)
+      - "7000:7000"   # Master UI
+      - "9000:9000"   # TServer UI
+    environment:
+      YSQL_USER: yugabyte
+      YSQL_PASSWORD: yugabyte
+      YSQL_DB: meko_tx
+    volumes:
+      - yb_data:/home/yugabyte/yb_data
+    healthcheck:
+      test: ["CMD-SHELL", "postgres/bin/pg_isready -h 127.0.0.1 -p 5433 -U yugabyte -d meko_tx"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://yugabyte:yugabyte@yugabyte:5433/meko_tx
+      APP_HOST: 0.0.0.0
+      APP_PORT: 8080
+    ports:
+      - "8080:8080"
+    depends_on:
+      yugabyte:
+        condition: service_healthy
+    command: ["python", "-m", "meko_tx.main"]
+    volumes:
+      - ./src:/app/src
+      - ./migrations:/app/migrations
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://yugabyte:yugabyte@yugabyte:5433/meko_tx
+    depends_on:
+      yugabyte:
+        condition: service_healthy
+    command: ["python", "-m", "meko_tx.services.outbox_worker"]
+    volumes:
+      - ./src:/app/src
+      - ./migrations:/app/migrations
+
+volumes:
+  yb_data:

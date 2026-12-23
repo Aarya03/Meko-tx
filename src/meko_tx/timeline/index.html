@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meko-Tx Timeline</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121a2f;
+      --panel2: #18213a;
+      --text: #e8eefc;
+      --muted: #9fb0d0;
+      --line: #26314f;
+      --accent: #7cc7ff;
+      --good: #4fd18b;
+      --bad: #ff7b72;
+      --warn: #ffcc66;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); background: linear-gradient(180deg, #0b1020, #0f1730); color: var(--text); }
+    header { padding: 24px 28px 10px; border-bottom: 1px solid var(--line); }
+    h1 { margin: 0; font-size: 28px; letter-spacing: 0.2px; }
+    .sub { color: var(--muted); margin-top: 6px; }
+    .bar { display: flex; gap: 12px; align-items: center; padding: 16px 28px; flex-wrap: wrap; }
+    input, button { font: inherit; }
+    input { background: var(--panel); color: var(--text); border: 1px solid var(--line); padding: 10px 12px; border-radius: 8px; min-width: 280px; }
+    button { background: #1e3a5f; color: var(--text); border: 1px solid #2f5e96; padding: 10px 14px; border-radius: 8px; cursor: pointer; }
+    button:hover { background: #254a78; }
+    .grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; padding: 0 28px 18px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+    .metric .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .metric .value { font-size: 28px; margin-top: 6px; font-weight: 700; }
+    .metric.good .value { color: var(--good); }
+    .metric.bad .value { color: var(--bad); }
+    .metric.warn .value { color: var(--warn); }
+    .layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; padding: 0 28px 28px; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .panel h2 { margin: 0; padding: 14px 16px; font-size: 15px; border-bottom: 1px solid var(--line); color: #d7e6ff; }
+    .panel .body { padding: 12px 16px; }
+    .timeline { list-style: none; margin: 0; padding: 0; max-height: 72vh; overflow: auto; }
+    .event { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .event:last-child { border-bottom: none; }
+    .event .top { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+    .badge { font-size: 11px; font-family: var(--mono); padding: 3px 8px; border-radius: 999px; background: #1a2745; border: 1px solid #31456f; color: #cfe2ff; }
+    .badge.CONFLICTED, .badge.COMMIT_CONFLICTED { background: #3a1d22; border-color: #7a333d; color: #ffb4ae; }
+    .badge.COMMIT_ACCEPTED, .badge.RUN_STARTED, .badge.LESSON_PUBLISHED, .badge.COMMIT_PUBLISHED { background: #163126; border-color: #2f6b52; color: #b9f0d2; }
+    .badge.VERSION_INVALIDATED, .badge.IMPACT_COMPUTED { background: #3a2f18; border-color: #7a6233; color: #ffe2a8; }
+    .time { color: var(--muted); font-size: 12px; font-family: var(--mono); }
+    .summary { margin-top: 6px; line-height: 1.45; }
+    .meta { margin-top: 6px; color: var(--muted); font-size: 12px; font-family: var(--mono); white-space: pre-wrap; word-break: break-word; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; }
+    .status { font-family: var(--mono); font-size: 12px; }
+    .status.ACTIVE, .status.COMMITTED, .status.PUBLISHED { color: var(--good); }
+    .status.CONFLICTED, .status.QUARANTINED, .status.FAILED, .status.STALE { color: var(--bad); }
+    .status.TAINTED, .status.SUPERSEDED, .status.PENDING, .status.RUNNING { color: var(--warn); }
+    .empty { color: var(--muted); padding: 10px 0; }
+    .footer { padding: 0 28px 24px; color: var(--muted); font-size: 12px; }
+    @media (max-width: 1100px) { .grid { grid-template-columns: repeat(3, 1fr); } .layout { grid-template-columns: 1fr; } }
+    @media (max-width: 700px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Meko-Tx Timeline</h1>
+    <div class="sub">Transactional shared-context governance for multi-agent coding workflows. Shows runs, commits, conflicts, invalidations, and publication status.</div>
+  </header>
+
+  <div class="bar">
+    <label>Datapack <input id="datapack" value="payments-platform" /></label>
+    <button id="refresh">Refresh</button>
+    <span id="status" class="sub"></span>
+  </div>
+
+  <div class="grid" id="metrics">
+    <div class="card metric"><div class="label">Epoch</div><div class="value" id="m-epoch">-</div></div>
+    <div class="card metric bad"><div class="label">Conflicts Prevented</div><div class="value" id="m-conflicts">-</div></div>
+    <div class="card metric warn"><div class="label">Tainted Runs</div><div class="value" id="m-tainted">-</div></div>
+    <div class="card metric bad"><div class="label">Stale Artifacts</div><div class="value" id="m-stale">-</div></div>
+    <div class="card metric warn"><div class="label">Blast Radius Nodes</div><div class="value" id="m-blast">-</div></div>
+    <div class="card metric good"><div class="label">Active Versions</div><div class="value" id="m-active">-</div></div>
+  </div>
+
+  <div class="layout">
+    <div class="panel">
+      <h2>Audit Timeline</h2>
+      <div class="body">
+        <ul class="timeline" id="timeline"><li class="empty">Loading...</li></ul>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      <div class="panel">
+        <h2>Runs</h2>
+        <div class="body" id="runs"><div class="empty">Loading...</div></div>
+      </div>
+      <div class="panel">
+        <h2>Active Versions</h2>
+        <div class="body" id="versions"><div class="empty">Loading...</div></div>
+      </div>
+      <div class="panel">
+        <h2>Outbox / Publication</h2>
+        <div class="body" id="outbox"><div class="empty">Loading...</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Meko-Tx &mdash; source of truth for version order and lineage: YugabyteDB. Shared context and lessons: Meko.
+  </div>
+
+<script>
+async function load() {
+  const datapack = document.getElementById('datapack').value.trim() || 'payments-platform';
+  const status = document.getElementById('status');
+  status.textContent = 'Loading...';
+  try {
+    const [reportRes, timelineRes] = await Promise.all([
+      fetch(`/v1/datapacks/${encodeURIComponent(datapack)}/report`),
+      fetch(`/v1/datapacks/${encodeURIComponent(datapack)}/timeline`)
+    ]);
+    if (!reportRes.ok) throw new Error(`Report: ${reportRes.status}`);
+    if (!timelineRes.ok) throw new Error(`Timeline: ${timelineRes.status}`);
+    const report = await reportRes.json();
+    const timeline = await timelineRes.json();
+    render(report, timeline);
+    status.textContent = `Updated ${new Date().toLocaleTimeString()}`;
+  } catch (e) {
+    status.textContent = `Error: ${e.message}`;
+    console.error(e);
+  }
+}
+
+function esc(s) {
+  return String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+}
+
+function render(report, timeline) {
+  const c = report.counters || {};
+  document.getElementById('m-epoch').textContent = report.current_epoch ?? '-';
+  document.getElementById('m-conflicts').textContent = c.conflicts_prevented ?? 0;
+  document.getElementById('m-tainted').textContent = c.tainted_runs ?? 0;
+  document.getElementById('m-stale').textContent = c.stale_artifacts ?? 0;
+  document.getElementById('m-blast').textContent = c.blast_radius_nodes ?? 0;
+  document.getElementById('m-active').textContent = (report.active_versions || []).length;
+
+  const tl = document.getElementById('timeline');
+  const entries = timeline.entries || [];
+  if (!entries.length) { tl.innerHTML = '<li class="empty">No events yet. Run the demo or start using the API.</li>'; }
+  else {
+    tl.innerHTML = entries.slice().reverse().map(e => `
+      <li class="event">
+        <div class="top">
+          <span class="badge ${esc(e.event_type)}">${esc(e.event_type)}</span>
+          <span class="time">${esc(e.created_at)}</span>
+          <span class="time">${esc(e.actor || '')}</span>
+        </div>
+        <div class="summary">${esc(e.summary)}</div>
+        <div class="meta">${esc(JSON.stringify(e.details, null, 2))}</div>
+      </li>`).join('');
+  }
+
+  renderTable('runs', ['tx_id', 'agent_id', 'base_epoch', 'status'], (report.runs || []).map(r => ({
+    tx_id: short(r.tx_id), agent_id: r.agent_id, base_epoch: r.base_epoch, status: r.status
+  })), true);
+
+  renderTable('versions', ['entity_key', 'version', 'epoch', 'status'], (report.active_versions || []).map(v => ({
+    entity_key: v.entity_key, version: short(v.version_id), epoch: v.created_epoch, status: v.status
+  })), true);
+
+  renderTable('outbox', ['event', 'kind', 'status', 'attempts', 'meko_source_id'], (report.outbox || []).map(o => ({
+    event: short(o.event_id),
+    kind: o.commit_id ? 'commit' : (o.invalidation_id ? 'lesson' : 'unknown'),
+    status: o.status,
+    attempts: o.attempt_count,
+    meko_source_id: o.meko_source_id ? short(o.meko_source_id) : ''
+  })), true);
+}
+
+function short(id) {
+  if (!id) return '';
+  const s = String(id);
+  return s.length > 12 ? s.slice(0, 8) + '…' : s;
+}
+
+function renderTable(elId, cols, rows, statusCol) {
+  const el = document.getElementById(elId);
+  if (!rows.length) { el.innerHTML = '<div class="empty">None.</div>'; return; }
+  el.innerHTML = `<table><thead><tr>${cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead>
+    <tbody>${rows.map(r => `<tr>${cols.map(c => {
+      const v = r[c];
+      const cls = (c === 'status') ? `status ${esc(v)}` : '';
+      return `<td class="${cls}">${esc(v)}</td>`;
+    }).join('')}</tr>`).join('')}</tbody></table>`;
+}
+
+document.getElementById('refresh').addEventListener('click', load);
+load();
+setInterval(load, 4000);
+</script>
+</body>
+</html>

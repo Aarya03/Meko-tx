@@ -1,0 +1,22 @@
+Meko-Tx Spec §8 Lesson Retrieval Evidence
+Timestamp: 2026-12-22T17:28:28.418236+00:00
+Datapack: 7dfa932f-e87c-4111-9a3b-2b5d7eadbc38
+Published lesson source_id: f0dc31bc-a9f9-4b0b-9fdd-f58f88762e24
+Marker: 6dfdc7cc64
+Query: payments-platform auth token format JWT or opaque OAuth corrective lesson decision:auth/token-format
+Retrieval: 10/10 (100%)
+Followed: NOT AUTOMATED (agent-behavior; see JSON note)
+
+Per-run:
+- run 1: retrieved=True rank=6 results=6 error=None
+- run 2: retrieved=True rank=6 results=6 error=None
+- run 3: retrieved=True rank=6 results=6 error=None
+- run 4: retrieved=True rank=6 results=6 error=None
+- run 5: retrieved=True rank=6 results=6 error=None
+- run 6: retrieved=True rank=6 results=6 error=None
+- run 7: retrieved=True rank=6 results=6 error=None
+- run 8: retrieved=True rank=6 results=6 error=None
+- run 9: retrieved=True rank=6 results=6 error=None
+- run 10: retrieved=True rank=6 results=6 error=None
+
+Note: Each run used a fresh MCP client/conversation. This measures retrieval, not whether an agent followed the lesson.

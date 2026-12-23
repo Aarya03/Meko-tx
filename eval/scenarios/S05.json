@@ -1,0 +1,55 @@
+{
+  "id": "S05",
+  "title": "Commit blocked when write declares wrong expected base for existing key",
+  "keys": [
+    "spec:refund-policy"
+  ],
+  "seed": [
+    {
+      "ref": "v1",
+      "key": "spec:refund-policy",
+      "text": "refunds within 30 days",
+      "source": "mem-r1"
+    }
+  ],
+  "steps": [
+    {
+      "op": "start",
+      "run": "r1",
+      "agent": "A"
+    },
+    {
+      "op": "search",
+      "run": "r1",
+      "returns": [
+        "mem-r1"
+      ]
+    },
+    {
+      "op": "commit",
+      "run": "r1",
+      "depends_on": [],
+      "writes": [
+        {
+          "ref": "v2",
+          "key": "spec:refund-policy",
+          "expected": null
+        }
+      ],
+      "artifacts": [
+        {
+          "ref": "a1",
+          "path": "refund.md"
+        }
+      ],
+      "expect": "conflicted"
+    }
+  ],
+  "expected_final": {
+    "active_versions": [
+      "v1"
+    ],
+    "quarantined_versions": [],
+    "stale_artifacts": []
+  }
+}

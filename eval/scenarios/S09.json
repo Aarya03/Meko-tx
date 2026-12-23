@@ -1,0 +1,73 @@
+{
+  "id": "S09",
+  "title": "Agent read old memory but did not use it - commit succeeds",
+  "keys": [
+    "code:logging",
+    "code:metrics"
+  ],
+  "seed": [
+    {
+      "ref": "vlog",
+      "key": "code:logging",
+      "text": "logging v1",
+      "source": "mem-log"
+    },
+    {
+      "ref": "vmet",
+      "key": "code:metrics",
+      "text": "metrics v1",
+      "source": "mem-met"
+    }
+  ],
+  "steps": [
+    {
+      "op": "start",
+      "run": "r1",
+      "agent": "A"
+    },
+    {
+      "op": "search",
+      "run": "r1",
+      "returns": [
+        "mem-log"
+      ]
+    },
+    {
+      "op": "search",
+      "run": "r1",
+      "returns": [
+        "mem-met"
+      ]
+    },
+    {
+      "op": "commit",
+      "run": "r1",
+      "depends_on": [
+        "vmet"
+      ],
+      "writes": [
+        {
+          "ref": "vmet2",
+          "key": "code:metrics",
+          "expected": "vmet"
+        }
+      ],
+      "artifacts": [
+        {
+          "ref": "a1",
+          "path": "metrics.py"
+        }
+      ],
+      "expect": "committed"
+    }
+  ],
+  "expected_final": {
+    "active_versions": [
+      "vlog",
+      "vmet2"
+    ],
+    "active_artifacts": [
+      "a1"
+    ]
+  }
+}

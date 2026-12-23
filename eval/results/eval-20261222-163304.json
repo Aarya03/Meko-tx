@@ -1,0 +1,73 @@
+{
+  "timestamp": "20261222-163304",
+  "database_url_masked": "yb-ep-fd9f7005-f3f8-4571-b635-0a0af6f12e35.gcp.agentic.yugabyte.cloud:55433/meko_tx?sslmode=require",
+  "score": {
+    "scenarios_passed": 1,
+    "scenarios_total": 1,
+    "stale_commits_blocked": 1,
+    "stale_commits_should_block": 1,
+    "false_conflicts": 0,
+    "commits_should_succeed": 1,
+    "impact_recall": null,
+    "impact_precision": null,
+    "impact_expected_items": 0,
+    "impact_correct_items": 0,
+    "partial_writes": 0
+  },
+  "race": null,
+  "scenarios": [
+    {
+      "id": "S02",
+      "title": "Second commit uses stale base version after first commit lands",
+      "passed": true,
+      "final_ok": true,
+      "error": null,
+      "final_mismatches": [],
+      "steps": [
+        {
+          "op": "1:start",
+          "ok": true,
+          "detail": "run=r1 tx=df305c7a-1c8f-4741-82c0-bf7b5c4b8889",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "2:search",
+          "ok": true,
+          "detail": "run=r1 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "3:start",
+          "ok": true,
+          "detail": "run=r2 tx=83602e4a-35da-4782-9e67-4f353bbe707f",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "4:search",
+          "ok": true,
+          "detail": "run=r2 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "5:commit",
+          "ok": true,
+          "detail": "run=r1 status=committed",
+          "expected": "committed",
+          "actual": "committed"
+        },
+        {
+          "op": "6:commit",
+          "ok": true,
+          "detail": "run=r2 status=conflicted codes=['EXPECTED_VERSION_NOT_ACTIVE', 'DEPENDED_VERSION_NOT_ACTIVE']",
+          "expected": "conflicted",
+          "actual": "conflicted"
+        }
+      ]
+    }
+  ],
+  "report_text": "Meko-Tx Eval Report\nDate: 2026-12-22T16:33:04.453251+00:00\n\nScenarios passed:        1 / 1\nStale commits blocked:   1 / 1\nFalse conflicts:         0 / 1\nImpact recall:           0 / 0\nImpact precision:        0 / 0\nPartial writes:          0\nRace test:               (not run)\nLesson retrieved:        (manual / live Meko smoke verified separately)\nLesson followed:         (manual)\n\nFailures and causes:\n- none\n\nLimits: synthetic, self-labelled cases; Meko mocked except in the live lesson smoke. DB-backed run used Postgres/Yugabyte-compatible SQL engine in Docker; Meko live publish/search was verified separately with real MCP credentials.\n"
+}

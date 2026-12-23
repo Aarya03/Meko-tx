@@ -1,0 +1,100 @@
+{
+  "id": "S10",
+  "title": "Parallel commits to independent keys both succeed",
+  "keys": [
+    "service:email",
+    "service:sms"
+  ],
+  "seed": [
+    {
+      "ref": "ve",
+      "key": "service:email",
+      "text": "email v1",
+      "source": "mem-e"
+    },
+    {
+      "ref": "vs",
+      "key": "service:sms",
+      "text": "sms v1",
+      "source": "mem-s"
+    }
+  ],
+  "steps": [
+    {
+      "op": "start",
+      "run": "r1",
+      "agent": "A"
+    },
+    {
+      "op": "search",
+      "run": "r1",
+      "returns": [
+        "mem-e"
+      ]
+    },
+    {
+      "op": "start",
+      "run": "r2",
+      "agent": "B"
+    },
+    {
+      "op": "search",
+      "run": "r2",
+      "returns": [
+        "mem-s"
+      ]
+    },
+    {
+      "op": "commit",
+      "run": "r1",
+      "depends_on": [
+        "ve"
+      ],
+      "writes": [
+        {
+          "ref": "ve2",
+          "key": "service:email",
+          "expected": "ve"
+        }
+      ],
+      "artifacts": [
+        {
+          "ref": "a1",
+          "path": "email.py"
+        }
+      ],
+      "expect": "committed"
+    },
+    {
+      "op": "commit",
+      "run": "r2",
+      "depends_on": [
+        "vs"
+      ],
+      "writes": [
+        {
+          "ref": "vs2",
+          "key": "service:sms",
+          "expected": "vs"
+        }
+      ],
+      "artifacts": [
+        {
+          "ref": "a2",
+          "path": "sms.py"
+        }
+      ],
+      "expect": "committed"
+    }
+  ],
+  "expected_final": {
+    "active_versions": [
+      "ve2",
+      "vs2"
+    ],
+    "active_artifacts": [
+      "a1",
+      "a2"
+    ]
+  }
+}

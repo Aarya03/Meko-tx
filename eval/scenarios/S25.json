@@ -1,0 +1,111 @@
+{
+  "id": "S25",
+  "title": "One commit writing two keys, then retried: one commit, two versions, no duplicates",
+  "keys": [
+    "code:two-key/a",
+    "code:two-key/b"
+  ],
+  "seed": [
+    {
+      "ref": "va",
+      "key": "code:two-key/a",
+      "text": "a v1",
+      "source": "mem-a"
+    },
+    {
+      "ref": "vb",
+      "key": "code:two-key/b",
+      "text": "b v1",
+      "source": "mem-b"
+    }
+  ],
+  "steps": [
+    {
+      "op": "start",
+      "run": "r1",
+      "agent": "A"
+    },
+    {
+      "op": "search",
+      "run": "r1",
+      "returns": [
+        "mem-a"
+      ]
+    },
+    {
+      "op": "search",
+      "run": "r1",
+      "returns": [
+        "mem-b"
+      ]
+    },
+    {
+      "op": "commit",
+      "run": "r1",
+      "idempotency_key": "fixed-key-s25-two-keys",
+      "depends_on": [
+        "va",
+        "vb"
+      ],
+      "writes": [
+        {
+          "ref": "va2",
+          "key": "code:two-key/a",
+          "expected": "va"
+        },
+        {
+          "ref": "vb2",
+          "key": "code:two-key/b",
+          "expected": "vb"
+        }
+      ],
+      "artifacts": [
+        {
+          "ref": "a1",
+          "path": "two_keys.py"
+        }
+      ],
+      "expect": "committed"
+    },
+    {
+      "op": "commit",
+      "run": "r1",
+      "idempotency_key": "fixed-key-s25-two-keys",
+      "depends_on": [
+        "va",
+        "vb"
+      ],
+      "writes": [
+        {
+          "ref": "va2_retry",
+          "key": "code:two-key/a",
+          "expected": "va"
+        },
+        {
+          "ref": "vb2_retry",
+          "key": "code:two-key/b",
+          "expected": "vb"
+        }
+      ],
+      "artifacts": [
+        {
+          "ref": "a1_retry",
+          "path": "two_keys.py"
+        }
+      ],
+      "expect": "committed"
+    }
+  ],
+  "expected_final": {
+    "active_versions": [
+      "va2",
+      "vb2"
+    ],
+    "active_version_count": 2,
+    "quarantined_version_count": 0,
+    "committed_runs": [
+      "r1"
+    ],
+    "commit_count": 1
+  }
+}

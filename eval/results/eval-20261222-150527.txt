@@ -1,0 +1,44 @@
+Meko-Tx Eval Report
+Date: 2026-12-22T15:05:27.243995+00:00
+
+Scenarios passed:        15 / 24
+Stale commits blocked:   10 / 10
+False conflicts:         1 / 29
+Impact recall:           17 / 17 (100%)
+Impact precision:        17 / 17 (100%)
+Partial writes:          0
+Race test:               50/50 conflicted, 50/50 committed, errors=0, partial_write_anomalies=0 (PASS)
+Lesson retrieved:        (manual / live Meko smoke verified separately)
+Lesson followed:         (manual)
+
+Failures and causes:
+- S01 JWT decision changes while a second run holds it
+  final: tainted_runs: unknown ref r1
+  final: tainted_runs: unknown ref r2
+  final: tainted_runs: unknown ref r3
+- S12 Invalidation marks directly dependent artifact stale and run tainted
+  final: tainted_runs: unknown ref r1
+- S13 Invalidation does not taint unrelated artifacts or runs
+  final: tainted_runs: unknown ref r1
+  final: committed_runs: unknown ref r2
+- S14 Invalidation flags multiple direct artifacts from same root
+  final: tainted_runs: unknown ref r1
+  final: tainted_runs: unknown ref r2
+- S15 Invalidation propagates through artifact->artifact lineage
+  final: tainted_runs: unknown ref r1
+  final: tainted_runs: unknown ref r2
+- S16 Invalidation propagates through version supersedes chain
+  step 6:commit: expected=committed actual=conflicted run=r2 status=conflicted codes=['DEPENDED_VERSION_NOT_ACTIVE']
+  final: active_versions: unknown ref mw1
+  final: stale_artifacts: unknown ref a1
+  final: tainted_runs: unknown ref r1
+  final: tainted_runs: unknown ref r2
+- S17 Only direct readers/depended runs of invalidated version are tainted
+  final: tainted_runs: unknown ref r1
+  final: committed_runs: unknown ref r2
+- S18 Unmapped source flagged; commit depending on never-read version blocked
+  step 2:search: expected=None actual=None EXCEPTION AttributeError: 'SearchSourceResult' object has no attribute 'source'
+- S20 Commit blocked when depending on quarantined version (unmapped after invalidation)
+  final: conflicted_runs: unknown ref r1
+
+Limits: synthetic, self-labelled cases; Meko mocked except in the live lesson smoke. DB-backed run used Postgres/Yugabyte-compatible SQL engine in Docker; Meko live publish/search was verified separately with real MCP credentials.

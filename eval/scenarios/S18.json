@@ -1,0 +1,53 @@
+{
+  "id": "S18",
+  "title": "Unmapped source flagged; commit depending on never-read version blocked",
+  "keys": [
+    "spec:refund-policy"
+  ],
+  "seed": [
+    {
+      "ref": "v1",
+      "key": "spec:refund-policy",
+      "text": "policy v1",
+      "source": "mem-mapped"
+    }
+  ],
+  "steps": [
+    {
+      "op": "start",
+      "run": "r1",
+      "agent": "A"
+    },
+    {
+      "op": "search",
+      "run": "r1",
+      "returns": [
+        "mem-unmapped"
+      ],
+      "expect_unmapped": [
+        "mem-unmapped"
+      ]
+    },
+    {
+      "op": "commit",
+      "run": "r1",
+      "depends_on": [
+        "v1"
+      ],
+      "writes": [
+        {
+          "ref": "v2",
+          "key": "spec:refund-policy",
+          "expected": "v1"
+        }
+      ],
+      "artifacts": [],
+      "expect": "conflicted"
+    }
+  ],
+  "expected_final": {
+    "active_versions": [
+      "v1"
+    ]
+  }
+}

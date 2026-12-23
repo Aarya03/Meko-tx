@@ -1,0 +1,1162 @@
+{
+  "timestamp": "20261222-150527",
+  "database_url_masked": "host.docker.internal:5434/meko_tx",
+  "score": {
+    "scenarios_passed": 15,
+    "scenarios_total": 24,
+    "stale_commits_blocked": 10,
+    "stale_commits_should_block": 10,
+    "false_conflicts": 1,
+    "commits_should_succeed": 29,
+    "impact_recall": 1.0,
+    "impact_precision": 1.0,
+    "impact_expected_items": 17,
+    "impact_correct_items": 17,
+    "partial_writes": 0
+  },
+  "race": {
+    "iterations": 50,
+    "committed_total": 50,
+    "conflicted_total": 50,
+    "errors": 0,
+    "partial_write_anomalies": 0,
+    "pass": true,
+    "note": "Each iteration runs two concurrent commits against the same version; exactly one must commit and one must conflict."
+  },
+  "scenarios": [
+    {
+      "id": "S01",
+      "title": "JWT decision changes while a second run holds it",
+      "passed": false,
+      "final_ok": false,
+      "error": null,
+      "final_mismatches": [
+        "tainted_runs: unknown ref r1",
+        "tainted_runs: unknown ref r2",
+        "tainted_runs: unknown ref r3"
+      ],
+      "steps": [
+        {
+          "op": "1:start",
+          "ok": true,
+          "detail": "run=r1 tx=4fb202b6-b248-411d-ac7e-f18da7a5b235",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "2:search",
+          "ok": true,
+          "detail": "run=r1 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "3:commit",
+          "ok": true,
+          "detail": "run=r1 status=committed",
+          "expected": "committed",
+          "actual": "committed"
+        },
+        {
+          "op": "4:start",
+          "ok": true,
+          "detail": "run=r2 tx=a4e334ff-fd07-44f5-a508-17cea4b7fa67",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "5:search",
+          "ok": true,
+          "detail": "run=r2 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "6:start",
+          "ok": true,
+          "detail": "run=r3 tx=7e354542-fe0c-49fd-a36d-f64048212c0e",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "7:search",
+          "ok": true,
+          "detail": "run=r3 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "8:commit",
+          "ok": true,
+          "detail": "run=r3 status=committed",
+          "expected": "committed",
+          "actual": "committed"
+        },
+        {
+          "op": "9:commit",
+          "ok": true,
+          "detail": "run=r2 status=conflicted codes=['DEPENDED_VERSION_NOT_ACTIVE']",
+          "expected": "conflicted",
+          "actual": "conflicted"
+        },
+        {
+          "op": "10:invalidate",
+          "ok": true,
+          "detail": "version=v1 stale=1 tainted=3",
+          "expected": null,
+          "actual": null
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "Second commit uses stale base version after first commit lands",
+      "passed": true,
+      "final_ok": true,
+      "error": null,
+      "final_mismatches": [],
+      "steps": [
+        {
+          "op": "1:start",
+          "ok": true,
+          "detail": "run=r1 tx=43400339-dc8c-4d8e-abaa-7b81d91f9f01",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "2:search",
+          "ok": true,
+          "detail": "run=r1 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "3:start",
+          "ok": true,
+          "detail": "run=r2 tx=137b394a-320b-464b-881b-0d759470d256",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "4:search",
+          "ok": true,
+          "detail": "run=r2 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "5:commit",
+          "ok": true,
+          "detail": "run=r1 status=committed",
+          "expected": "committed",
+          "actual": "committed"
+        },
+        {
+          "op": "6:commit",
+          "ok": true,
+          "detail": "run=r2 status=conflicted codes=['EXPECTED_VERSION_NOT_ACTIVE', 'DEPENDED_VERSION_NOT_ACTIVE']",
+          "expected": "conflicted",
+          "actual": "conflicted"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "Commit depending on two keys conflicts when one key changed first",
+      "passed": true,
+      "final_ok": true,
+      "error": null,
+      "final_mismatches": [],
+      "steps": [
+        {
+          "op": "1:start",
+          "ok": true,
+          "detail": "run=r1 tx=5fbe0d1c-110b-4242-af5c-48c0214b6e73",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "2:search",
+          "ok": true,
+          "detail": "run=r1 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "3:search",
+          "ok": true,
+          "detail": "run=r1 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "4:start",
+          "ok": true,
+          "detail": "run=r2 tx=242e5d58-a62d-4632-b00a-7ffa2d472edd",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "5:search",
+          "ok": true,
+          "detail": "run=r2 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "6:commit",
+          "ok": true,
+          "detail": "run=r2 status=committed",
+          "expected": "committed",
+          "actual": "committed"
+        },
+        {
+          "op": "7:commit",
+          "ok": true,
+          "detail": "run=r1 status=conflicted codes=['EXPECTED_VERSION_NOT_ACTIVE', 'DEPENDED_VERSION_NOT_ACTIVE']",
+          "expected": "conflicted",
+          "actual": "conflicted"
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "Artifact publish blocked because dependency was corrected",
+      "passed": true,
+      "final_ok": true,
+      "error": null,
+      "final_mismatches": [],
+      "steps": [
+        {
+          "op": "1:start",
+          "ok": true,
+          "detail": "run=r1 tx=39b0f6e1-5c76-40fb-a9de-66bc84187473",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "2:search",
+          "ok": true,
+          "detail": "run=r1 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "3:commit",
+          "ok": true,
+          "detail": "run=r1 status=committed",
+          "expected": "committed",
+          "actual": "committed"
+        },
+        {
+          "op": "4:start",
+          "ok": true,
+          "detail": "run=r2 tx=d656ac51-10e0-48f3-b193-75d7ac94822a",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "5:search",
+          "ok": true,
+          "detail": "run=r2 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "6:commit",
+          "ok": true,
+          "detail": "run=r2 status=conflicted codes=['DEPENDED_VERSION_NOT_ACTIVE']",
+          "expected": "conflicted",
+          "actual": "conflicted"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "Commit blocked when write declares wrong expected base for existing key",
+      "passed": true,
+      "final_ok": true,
+      "error": null,
+      "final_mismatches": [],
+      "steps": [
+        {
+          "op": "1:start",
+          "ok": true,
+          "detail": "run=r1 tx=2e5bd019-8d94-4106-b7ab-248ea8114d88",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "2:search",
+          "ok": true,
+          "detail": "run=r1 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "3:commit",
+          "ok": true,
+          "detail": "run=r1 status=conflicted codes=['EXPECTED_VERSION_NOT_ACTIVE']",
+          "expected": "conflicted",
+          "actual": "conflicted"
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "Commit blocked when declared dependency was never read",
+      "passed": true,
+      "final_ok": true,
+      "error": null,
+      "final_mismatches": [],
+      "steps": [
+        {
+          "op": "1:start",
+          "ok": true,
+          "detail": "run=r1 tx=e8f93612-382a-4c36-88ec-410a9298994f",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "2:commit",
+          "ok": true,
+          "detail": "run=r1 status=conflicted codes=['DEPENDED_VERSION_NOT_READ']",
+          "expected": "conflicted",
+          "actual": "conflicted"
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "Two agents update different keys - both allowed",
+      "passed": true,
+      "final_ok": true,
+      "error": null,
+      "final_mismatches": [],
+      "steps": [
+        {
+          "op": "1:start",
+          "ok": true,
+          "detail": "run=r1 tx=0b482deb-d611-4aee-819f-59ae40c2efcb",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "2:search",
+          "ok": true,
+          "detail": "run=r1 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "3:start",
+          "ok": true,
+          "detail": "run=r2 tx=ba840721-caa6-4774-b0b7-6fa6f12c682d",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "4:search",
+          "ok": true,
+          "detail": "run=r2 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "5:commit",
+          "ok": true,
+          "detail": "run=r1 status=committed",
+          "expected": "committed",
+          "actual": "committed"
+        },
+        {
+          "op": "6:commit",
+          "ok": true,
+          "detail": "run=r2 status=committed",
+          "expected": "committed",
+          "actual": "committed"
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "Same file area modeled as different entity keys - both succeed",
+      "passed": true,
+      "final_ok": true,
+      "error": null,
+      "final_mismatches": [],
+      "steps": [
+        {
+          "op": "1:start",
+          "ok": true,
+          "detail": "run=r1 tx=5407c59b-7efe-457f-bf4d-05fd97bee5be",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "2:search",
+          "ok": true,
+          "detail": "run=r1 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "3:start",
+          "ok": true,
+          "detail": "run=r2 tx=7c24a1b5-fc5d-4903-9132-472e739e0b24",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "4:search",
+          "ok": true,
+          "detail": "run=r2 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "5:commit",
+          "ok": true,
+          "detail": "run=r1 status=committed",
+          "expected": "committed",
+          "actual": "committed"
+        },
+        {
+          "op": "6:commit",
+          "ok": true,
+          "detail": "run=r2 status=committed",
+          "expected": "committed",
+          "actual": "committed"
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "title": "Agent read old memory but did not use it - commit succeeds",
+      "passed": true,
+      "final_ok": true,
+      "error": null,
+      "final_mismatches": [],
+      "steps": [
+        {
+          "op": "1:start",
+          "ok": true,
+          "detail": "run=r1 tx=ac3268a3-2265-4f53-b88f-75f9e9d2e0b9",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "2:search",
+          "ok": true,
+          "detail": "run=r1 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "3:search",
+          "ok": true,
+          "detail": "run=r1 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "4:commit",
+          "ok": true,
+          "detail": "run=r1 status=committed",
+          "expected": "committed",
+          "actual": "committed"
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Parallel commits to independent keys both succeed",
+      "passed": true,
+      "final_ok": true,
+      "error": null,
+      "final_mismatches": [],
+      "steps": [
+        {
+          "op": "1:start",
+          "ok": true,
+          "detail": "run=r1 tx=b1ae0321-ff7a-42c8-b04c-25e42db702ee",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "2:search",
+          "ok": true,
+          "detail": "run=r1 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "3:start",
+          "ok": true,
+          "detail": "run=r2 tx=7430fe16-f8d4-4f8b-8ec2-49f4db851453",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "4:search",
+          "ok": true,
+          "detail": "run=r2 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "5:commit",
+          "ok": true,
+          "detail": "run=r1 status=committed",
+          "expected": "committed",
+          "actual": "committed"
+        },
+        {
+          "op": "6:commit",
+          "ok": true,
+          "detail": "run=r2 status=committed",
+          "expected": "committed",
+          "actual": "committed"
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "Fetched memory only for logging; unrelated commit succeeds",
+      "passed": true,
+      "final_ok": true,
+      "error": null,
+      "final_mismatches": [],
+      "steps": [
+        {
+          "op": "1:start",
+          "ok": true,
+          "detail": "run=r1 tx=29347832-a5d1-4b9d-bfd1-8032c2a06322",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "2:search",
+          "ok": true,
+          "detail": "run=r1 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "3:search",
+          "ok": true,
+          "detail": "run=r1 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "4:commit",
+          "ok": true,
+          "detail": "run=r1 status=committed",
+          "expected": "committed",
+          "actual": "committed"
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "title": "Invalidation marks directly dependent artifact stale and run tainted",
+      "passed": false,
+      "final_ok": false,
+      "error": null,
+      "final_mismatches": [
+        "tainted_runs: unknown ref r1"
+      ],
+      "steps": [
+        {
+          "op": "1:start",
+          "ok": true,
+          "detail": "run=r1 tx=ea0ebd03-bf43-4a89-abf9-4ea2db6bd446",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "2:search",
+          "ok": true,
+          "detail": "run=r1 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "3:commit",
+          "ok": true,
+          "detail": "run=r1 status=committed",
+          "expected": "committed",
+          "actual": "committed"
+        },
+        {
+          "op": "4:invalidate",
+          "ok": true,
+          "detail": "version=v1 stale=1 tainted=1",
+          "expected": null,
+          "actual": null
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "title": "Invalidation does not taint unrelated artifacts or runs",
+      "passed": false,
+      "final_ok": false,
+      "error": null,
+      "final_mismatches": [
+        "tainted_runs: unknown ref r1",
+        "committed_runs: unknown ref r2"
+      ],
+      "steps": [
+        {
+          "op": "1:start",
+          "ok": true,
+          "detail": "run=r1 tx=4f16753a-d3bc-43ca-8bc9-f6b0b0d6118d",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "2:search",
+          "ok": true,
+          "detail": "run=r1 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "3:commit",
+          "ok": true,
+          "detail": "run=r1 status=committed",
+          "expected": "committed",
+          "actual": "committed"
+        },
+        {
+          "op": "4:start",
+          "ok": true,
+          "detail": "run=r2 tx=12e71db8-cf5e-455e-a4a4-9d1e40bb0eca",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "5:search",
+          "ok": true,
+          "detail": "run=r2 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "6:commit",
+          "ok": true,
+          "detail": "run=r2 status=committed",
+          "expected": "committed",
+          "actual": "committed"
+        },
+        {
+          "op": "7:invalidate",
+          "ok": true,
+          "detail": "version=v1 stale=1 tainted=1",
+          "expected": null,
+          "actual": null
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "title": "Invalidation flags multiple direct artifacts from same root",
+      "passed": false,
+      "final_ok": false,
+      "error": null,
+      "final_mismatches": [
+        "tainted_runs: unknown ref r1",
+        "tainted_runs: unknown ref r2"
+      ],
+      "steps": [
+        {
+          "op": "1:start",
+          "ok": true,
+          "detail": "run=r1 tx=1caf1d2c-569a-4eaf-8ba3-ffe7ae8f7071",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "2:search",
+          "ok": true,
+          "detail": "run=r1 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "3:commit",
+          "ok": true,
+          "detail": "run=r1 status=committed",
+          "expected": "committed",
+          "actual": "committed"
+        },
+        {
+          "op": "4:start",
+          "ok": true,
+          "detail": "run=r2 tx=de003241-5643-4a2a-8107-7ff322c5ab81",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "5:search",
+          "ok": true,
+          "detail": "run=r2 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "6:commit",
+          "ok": true,
+          "detail": "run=r2 status=committed",
+          "expected": "committed",
+          "actual": "committed"
+        },
+        {
+          "op": "7:invalidate",
+          "ok": true,
+          "detail": "version=v1 stale=2 tainted=2",
+          "expected": null,
+          "actual": null
+        }
+      ]
+    },
+    {
+      "id": "S15",
+      "title": "Invalidation propagates through artifact->artifact lineage",
+      "passed": false,
+      "final_ok": false,
+      "error": null,
+      "final_mismatches": [
+        "tainted_runs: unknown ref r1",
+        "tainted_runs: unknown ref r2"
+      ],
+      "steps": [
+        {
+          "op": "1:start",
+          "ok": true,
+          "detail": "run=r1 tx=0c88d32d-f770-419f-9a12-2c4ec5fa2dde",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "2:search",
+          "ok": true,
+          "detail": "run=r1 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "3:commit",
+          "ok": true,
+          "detail": "run=r1 status=committed",
+          "expected": "committed",
+          "actual": "committed"
+        },
+        {
+          "op": "4:start",
+          "ok": true,
+          "detail": "run=r2 tx=2033f628-8f92-413f-b884-cc91710c99ca",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "5:search",
+          "ok": true,
+          "detail": "run=r2 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "6:commit",
+          "ok": true,
+          "detail": "run=r2 status=committed",
+          "expected": "committed",
+          "actual": "committed"
+        },
+        {
+          "op": "7:invalidate",
+          "ok": true,
+          "detail": "version=v1 stale=2 tainted=2",
+          "expected": null,
+          "actual": null
+        }
+      ]
+    },
+    {
+      "id": "S16",
+      "title": "Invalidation propagates through version supersedes chain",
+      "passed": false,
+      "final_ok": false,
+      "error": null,
+      "final_mismatches": [
+        "active_versions: unknown ref mw1",
+        "stale_artifacts: unknown ref a1",
+        "tainted_runs: unknown ref r1",
+        "tainted_runs: unknown ref r2"
+      ],
+      "steps": [
+        {
+          "op": "1:start",
+          "ok": true,
+          "detail": "run=r1 tx=b2cb7349-4db8-411a-8a33-fec649ff2cdb",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "2:search",
+          "ok": true,
+          "detail": "run=r1 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "3:commit",
+          "ok": true,
+          "detail": "run=r1 status=committed",
+          "expected": "committed",
+          "actual": "committed"
+        },
+        {
+          "op": "4:start",
+          "ok": true,
+          "detail": "run=r2 tx=7d963dfa-b94d-4820-a9ca-247cdb2136be",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "5:search",
+          "ok": true,
+          "detail": "run=r2 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "6:commit",
+          "ok": false,
+          "detail": "run=r2 status=conflicted codes=['DEPENDED_VERSION_NOT_ACTIVE']",
+          "expected": "committed",
+          "actual": "conflicted"
+        },
+        {
+          "op": "7:invalidate",
+          "ok": true,
+          "detail": "version=v1 stale=0 tainted=2",
+          "expected": null,
+          "actual": null
+        }
+      ]
+    },
+    {
+      "id": "S17",
+      "title": "Only direct readers/depended runs of invalidated version are tainted",
+      "passed": false,
+      "final_ok": false,
+      "error": null,
+      "final_mismatches": [
+        "tainted_runs: unknown ref r1",
+        "committed_runs: unknown ref r2"
+      ],
+      "steps": [
+        {
+          "op": "1:start",
+          "ok": true,
+          "detail": "run=r1 tx=16c95588-a82f-4e40-bdb0-a12f3abcc46f",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "2:search",
+          "ok": true,
+          "detail": "run=r1 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "3:commit",
+          "ok": true,
+          "detail": "run=r1 status=committed",
+          "expected": "committed",
+          "actual": "committed"
+        },
+        {
+          "op": "4:start",
+          "ok": true,
+          "detail": "run=r2 tx=d6834f1a-5ffc-462f-8da0-8d909a94b708",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "5:search",
+          "ok": true,
+          "detail": "run=r2 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "6:commit",
+          "ok": true,
+          "detail": "run=r2 status=committed",
+          "expected": "committed",
+          "actual": "committed"
+        },
+        {
+          "op": "7:invalidate",
+          "ok": true,
+          "detail": "version=v1 stale=1 tainted=1",
+          "expected": null,
+          "actual": null
+        }
+      ]
+    },
+    {
+      "id": "S18",
+      "title": "Unmapped source flagged; commit depending on never-read version blocked",
+      "passed": false,
+      "final_ok": true,
+      "error": null,
+      "final_mismatches": [],
+      "steps": [
+        {
+          "op": "1:start",
+          "ok": true,
+          "detail": "run=r1 tx=01901ff1-cbd5-4b3d-bd56-9dba63d3ae39",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "2:search",
+          "ok": false,
+          "detail": "EXCEPTION AttributeError: 'SearchSourceResult' object has no attribute 'source'",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "3:commit",
+          "ok": true,
+          "detail": "run=r1 status=conflicted codes=['DEPENDED_VERSION_NOT_READ']",
+          "expected": "conflicted",
+          "actual": "conflicted"
+        }
+      ]
+    },
+    {
+      "id": "S19",
+      "title": "Commit blocked when dependency was never read (no search)",
+      "passed": true,
+      "final_ok": true,
+      "error": null,
+      "final_mismatches": [],
+      "steps": [
+        {
+          "op": "1:start",
+          "ok": true,
+          "detail": "run=r1 tx=33dd4697-754d-46bc-bc2e-3e67976855ea",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "2:commit",
+          "ok": true,
+          "detail": "run=r1 status=conflicted codes=['DEPENDED_VERSION_NOT_READ']",
+          "expected": "conflicted",
+          "actual": "conflicted"
+        }
+      ]
+    },
+    {
+      "id": "S20",
+      "title": "Commit blocked when depending on quarantined version (unmapped after invalidation)",
+      "passed": false,
+      "final_ok": false,
+      "error": null,
+      "final_mismatches": [
+        "conflicted_runs: unknown ref r1"
+      ],
+      "steps": [
+        {
+          "op": "1:start",
+          "ok": true,
+          "detail": "run=r1 tx=4c72896f-122f-4bea-9bbf-232e741a4faf",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "2:search",
+          "ok": true,
+          "detail": "run=r1 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "3:invalidate",
+          "ok": true,
+          "detail": "version=v1 stale=0 tainted=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "4:commit",
+          "ok": true,
+          "detail": "run=r1 status=conflicted codes=['RUN_NOT_RUNNING', 'EXPECTED_VERSION_NOT_ACTIVE', 'DEPENDED_VERSION_NOT_ACTIVE']",
+          "expected": "conflicted",
+          "actual": "conflicted"
+        }
+      ]
+    },
+    {
+      "id": "S21",
+      "title": "Same commit retried after timeout returns same committed response",
+      "passed": true,
+      "final_ok": true,
+      "error": null,
+      "final_mismatches": [],
+      "steps": [
+        {
+          "op": "1:start",
+          "ok": true,
+          "detail": "run=r1 tx=78e65c66-0153-4355-9e18-3f2d96006ee3",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "2:search",
+          "ok": true,
+          "detail": "run=r1 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "3:commit",
+          "ok": true,
+          "detail": "run=r1 status=committed",
+          "expected": "committed",
+          "actual": "committed"
+        },
+        {
+          "op": "4:commit",
+          "ok": true,
+          "detail": "run=r1 status=committed replayed=true",
+          "expected": "committed",
+          "actual": "committed"
+        }
+      ]
+    },
+    {
+      "id": "S22",
+      "title": "Same idempotency key with different body is rejected",
+      "passed": true,
+      "final_ok": true,
+      "error": null,
+      "final_mismatches": [],
+      "steps": [
+        {
+          "op": "1:start",
+          "ok": true,
+          "detail": "run=r1 tx=9122fe63-37cf-4890-b66e-067bb3cd918a",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "2:search",
+          "ok": true,
+          "detail": "run=r1 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "3:commit",
+          "ok": true,
+          "detail": "run=r1 status=committed",
+          "expected": "committed",
+          "actual": "committed"
+        },
+        {
+          "op": "4:commit",
+          "ok": true,
+          "detail": "run=r1 rejected=Idempotency key 'fixed-key-s22' was already used with a different request payload.",
+          "expected": "rejected",
+          "actual": "rejected"
+        }
+      ]
+    },
+    {
+      "id": "S23",
+      "title": "One commit updates two entity keys at once",
+      "passed": true,
+      "final_ok": true,
+      "error": null,
+      "final_mismatches": [],
+      "steps": [
+        {
+          "op": "1:start",
+          "ok": true,
+          "detail": "run=r1 tx=71ec4a40-e1f7-4eba-a42f-429bf51b1361",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "2:search",
+          "ok": true,
+          "detail": "run=r1 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "3:search",
+          "ok": true,
+          "detail": "run=r1 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "4:commit",
+          "ok": true,
+          "detail": "run=r1 status=committed",
+          "expected": "committed",
+          "actual": "committed"
+        }
+      ]
+    },
+    {
+      "id": "S24",
+      "title": "Two commits create the same brand-new entity key - second blocked",
+      "passed": true,
+      "final_ok": true,
+      "error": null,
+      "final_mismatches": [],
+      "steps": [
+        {
+          "op": "1:start",
+          "ok": true,
+          "detail": "run=r1 tx=d3d06547-79f5-4c27-b355-de3533d5f304",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "2:start",
+          "ok": true,
+          "detail": "run=r2 tx=d55cbd8c-fdec-4e0c-b8dd-429b4380142b",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "3:commit",
+          "ok": true,
+          "detail": "run=r1 status=committed",
+          "expected": "committed",
+          "actual": "committed"
+        },
+        {
+          "op": "4:commit",
+          "ok": true,
+          "detail": "run=r2 status=conflicted codes=['EXPECTED_VERSION_NOT_ACTIVE']",
+          "expected": "conflicted",
+          "actual": "conflicted"
+        }
+      ]
+    }
+  ],
+  "report_text": "Meko-Tx Eval Report\nDate: 2026-12-22T15:05:27.243995+00:00\n\nScenarios passed:        15 / 24\nStale commits blocked:   10 / 10\nFalse conflicts:         1 / 29\nImpact recall:           17 / 17 (100%)\nImpact precision:        17 / 17 (100%)\nPartial writes:          0\nRace test:               50/50 conflicted, 50/50 committed, errors=0, partial_write_anomalies=0 (PASS)\nLesson retrieved:        (manual / live Meko smoke verified separately)\nLesson followed:         (manual)\n\nFailures and causes:\n- S01 JWT decision changes while a second run holds it\n  final: tainted_runs: unknown ref r1\n  final: tainted_runs: unknown ref r2\n  final: tainted_runs: unknown ref r3\n- S12 Invalidation marks directly dependent artifact stale and run tainted\n  final: tainted_runs: unknown ref r1\n- S13 Invalidation does not taint unrelated artifacts or runs\n  final: tainted_runs: unknown ref r1\n  final: committed_runs: unknown ref r2\n- S14 Invalidation flags multiple direct artifacts from same root\n  final: tainted_runs: unknown ref r1\n  final: tainted_runs: unknown ref r2\n- S15 Invalidation propagates through artifact->artifact lineage\n  final: tainted_runs: unknown ref r1\n  final: tainted_runs: unknown ref r2\n- S16 Invalidation propagates through version supersedes chain\n  step 6:commit: expected=committed actual=conflicted run=r2 status=conflicted codes=['DEPENDED_VERSION_NOT_ACTIVE']\n  final: active_versions: unknown ref mw1\n  final: stale_artifacts: unknown ref a1\n  final: tainted_runs: unknown ref r1\n  final: tainted_runs: unknown ref r2\n- S17 Only direct readers/depended runs of invalidated version are tainted\n  final: tainted_runs: unknown ref r1\n  final: committed_runs: unknown ref r2\n- S18 Unmapped source flagged; commit depending on never-read version blocked\n  step 2:search: expected=None actual=None EXCEPTION AttributeError: 'SearchSourceResult' object has no attribute 'source'\n- S20 Commit blocked when depending on quarantined version (unmapped after invalidation)\n  final: conflicted_runs: unknown ref r1\n\nLimits: synthetic, self-labelled cases; Meko mocked except in the live lesson smoke. DB-backed run used Postgres/Yugabyte-compatible SQL engine in Docker; Meko live publish/search was verified separately with real MCP credentials.\n"
+}

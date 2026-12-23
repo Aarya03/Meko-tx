@@ -1,0 +1,79 @@
+{
+  "id": "S23",
+  "title": "One commit updates two entity keys at once",
+  "keys": [
+    "code:api/a",
+    "code:api/b"
+  ],
+  "seed": [
+    {
+      "ref": "va",
+      "key": "code:api/a",
+      "text": "a v1",
+      "source": "mem-a"
+    },
+    {
+      "ref": "vb",
+      "key": "code:api/b",
+      "text": "b v1",
+      "source": "mem-b"
+    }
+  ],
+  "steps": [
+    {
+      "op": "start",
+      "run": "r1",
+      "agent": "A"
+    },
+    {
+      "op": "search",
+      "run": "r1",
+      "returns": [
+        "mem-a"
+      ]
+    },
+    {
+      "op": "search",
+      "run": "r1",
+      "returns": [
+        "mem-b"
+      ]
+    },
+    {
+      "op": "commit",
+      "run": "r1",
+      "depends_on": [
+        "va",
+        "vb"
+      ],
+      "writes": [
+        {
+          "ref": "va2",
+          "key": "code:api/a",
+          "expected": "va"
+        },
+        {
+          "ref": "vb2",
+          "key": "code:api/b",
+          "expected": "vb"
+        }
+      ],
+      "artifacts": [
+        {
+          "ref": "a1",
+          "path": "ab.py"
+        }
+      ],
+      "expect": "committed"
+    }
+  ],
+  "expected_final": {
+    "active_versions": [
+      "va2",
+      "vb2"
+    ],
+    "active_artifacts": [
+      "a1"
+    ]
+  }
+}

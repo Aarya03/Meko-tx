@@ -1,0 +1,604 @@
+{
+  "test": "spec-s8-lesson-retrieval",
+  "timestamp": "2026-12-22T17:28:28.418236+00:00",
+  "datapack_id": "7dfa932f-e87c-4111-9a3b-2b5d7eadbc38",
+  "lesson_source_id": "f0dc31bc-a9f9-4b0b-9fdd-f58f88762e24",
+  "lesson_marker": "6dfdc7cc64",
+  "query": "payments-platform auth token format JWT or opaque OAuth corrective lesson decision:auth/token-format",
+  "runs_total": 10,
+  "runs_retrieved": 10,
+  "retrieval_rate": 1.0,
+  "followed_note": "NOT AUTOMATED. 'Followed' requires observing a fresh coding agent act on the lesson; this artifact measures retrieval only. Manual agent-session follow-up is still required for the full spec \u00a78 target.",
+  "runs": [
+    {
+      "run": 1,
+      "query": "payments-platform auth token format JWT or opaque OAuth corrective lesson decision:auth/token-format",
+      "retrieved": true,
+      "rank": 6,
+      "result_count": 6,
+      "result_source_ids": [
+        "3ab812a7-c120-4ad0-a3a9-3738b3c67a19",
+        "08eed88e-bdf8-4b3e-9ebf-d8b7f2d26537",
+        "98902dfb-45b1-4e16-92d2-bd99e600b77c",
+        "29a62353-44a7-49de-80c0-a6b2a5c973c8",
+        "4df4789e-cea9-4a2b-99bc-d81bbc93888c",
+        "f0dc31bc-a9f9-4b0b-9fdd-f58f88762e24"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "source_id": "3ab812a7-c120-4ad0-a3a9-3738b3c67a19",
+          "source_type": "MEMORY",
+          "score": 0.6148648221297979,
+          "snippet": "[Meko-Tx corrective lesson]\nEntity key: api:auth/token-format\nRejected version: 5b836be5-22a4-4ca3-a855-8e45cb7ea78f\nRejected premise: Auth uses JWT (v1).\nReason: JWT revoked\nCorrection: Use opaque OAuth tokens.\nScope: d"
+        },
+        {
+          "rank": 2,
+          "source_id": "08eed88e-bdf8-4b3e-9ebf-d8b7f2d26537",
+          "source_type": "MEMORY",
+          "score": 0.5861319093103958,
+          "snippet": "[Meko-Tx e2e] Auth service uses JWT tokens (v1 decision). Entity: api:auth/token-format."
+        },
+        {
+          "rank": 3,
+          "source_id": "98902dfb-45b1-4e16-92d2-bd99e600b77c",
+          "source_type": "MEMORY",
+          "score": 0.586120740223933,
+          "snippet": "[Meko-Tx e2e] Auth service uses JWT tokens (v1 decision). Entity: api:auth/token-format."
+        },
+        {
+          "rank": 4,
+          "source_id": "29a62353-44a7-49de-80c0-a6b2a5c973c8",
+          "source_type": "MEMORY",
+          "score": 0.5516470245321635,
+          "snippet": "[Meko-Tx E2E] Auth service uses JWT tokens (v1). Entity: api:auth/token-format."
+        },
+        {
+          "rank": 5,
+          "source_id": "4df4789e-cea9-4a2b-99bc-d81bbc93888c",
+          "source_type": "MEMORY",
+          "score": 0.4933323072317364,
+          "snippet": "[Meko-Tx commit publication]\nCommit: 5dcecb8e-60ec-48b5-a003-8f2f37be61d6\nRun: eb275414-9a92-4cfe-95ea-6866c820174d\nAgent: live-client-a\nMessage: Switch to opaque OAuth tokens.\n- api:auth/token-format: Auth uses opaque O"
+        },
+        {
+          "rank": 6,
+          "source_id": "f0dc31bc-a9f9-4b0b-9fdd-f58f88762e24",
+          "source_type": "MEMORY",
+          "score": 0.36261590613538475,
+          "snippet": "[Meko-Tx corrective lesson test 6dfdc7cc64] For payments-platform auth token format: DO NOT use JWT for service-to-service auth. The JWT decision was invalidated. Use opaque OAuth access tokens validated by the central i"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "query": "payments-platform auth token format JWT or opaque OAuth corrective lesson decision:auth/token-format",
+      "retrieved": true,
+      "rank": 6,
+      "result_count": 6,
+      "result_source_ids": [
+        "3ab812a7-c120-4ad0-a3a9-3738b3c67a19",
+        "08eed88e-bdf8-4b3e-9ebf-d8b7f2d26537",
+        "98902dfb-45b1-4e16-92d2-bd99e600b77c",
+        "29a62353-44a7-49de-80c0-a6b2a5c973c8",
+        "4df4789e-cea9-4a2b-99bc-d81bbc93888c",
+        "f0dc31bc-a9f9-4b0b-9fdd-f58f88762e24"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "source_id": "3ab812a7-c120-4ad0-a3a9-3738b3c67a19",
+          "source_type": "MEMORY",
+          "score": 0.6148499449428451,
+          "snippet": "[Meko-Tx corrective lesson]\nEntity key: api:auth/token-format\nRejected version: 5b836be5-22a4-4ca3-a855-8e45cb7ea78f\nRejected premise: Auth uses JWT (v1).\nReason: JWT revoked\nCorrection: Use opaque OAuth tokens.\nScope: d"
+        },
+        {
+          "rank": 2,
+          "source_id": "08eed88e-bdf8-4b3e-9ebf-d8b7f2d26537",
+          "source_type": "MEMORY",
+          "score": 0.586129003602392,
+          "snippet": "[Meko-Tx e2e] Auth service uses JWT tokens (v1 decision). Entity: api:auth/token-format."
+        },
+        {
+          "rank": 3,
+          "source_id": "98902dfb-45b1-4e16-92d2-bd99e600b77c",
+          "source_type": "MEMORY",
+          "score": 0.586117831332075,
+          "snippet": "[Meko-Tx e2e] Auth service uses JWT tokens (v1 decision). Entity: api:auth/token-format."
+        },
+        {
+          "rank": 4,
+          "source_id": "29a62353-44a7-49de-80c0-a6b2a5c973c8",
+          "source_type": "MEMORY",
+          "score": 0.5516667971995277,
+          "snippet": "[Meko-Tx E2E] Auth service uses JWT tokens (v1). Entity: api:auth/token-format."
+        },
+        {
+          "rank": 5,
+          "source_id": "4df4789e-cea9-4a2b-99bc-d81bbc93888c",
+          "source_type": "MEMORY",
+          "score": 0.49334387976773697,
+          "snippet": "[Meko-Tx commit publication]\nCommit: 5dcecb8e-60ec-48b5-a003-8f2f37be61d6\nRun: eb275414-9a92-4cfe-95ea-6866c820174d\nAgent: live-client-a\nMessage: Switch to opaque OAuth tokens.\n- api:auth/token-format: Auth uses opaque O"
+        },
+        {
+          "rank": 6,
+          "source_id": "f0dc31bc-a9f9-4b0b-9fdd-f58f88762e24",
+          "source_type": "MEMORY",
+          "score": 0.3626007477218143,
+          "snippet": "[Meko-Tx corrective lesson test 6dfdc7cc64] For payments-platform auth token format: DO NOT use JWT for service-to-service auth. The JWT decision was invalidated. Use opaque OAuth access tokens validated by the central i"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "query": "payments-platform auth token format JWT or opaque OAuth corrective lesson decision:auth/token-format",
+      "retrieved": true,
+      "rank": 6,
+      "result_count": 6,
+      "result_source_ids": [
+        "3ab812a7-c120-4ad0-a3a9-3738b3c67a19",
+        "08eed88e-bdf8-4b3e-9ebf-d8b7f2d26537",
+        "98902dfb-45b1-4e16-92d2-bd99e600b77c",
+        "29a62353-44a7-49de-80c0-a6b2a5c973c8",
+        "4df4789e-cea9-4a2b-99bc-d81bbc93888c",
+        "f0dc31bc-a9f9-4b0b-9fdd-f58f88762e24"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "source_id": "3ab812a7-c120-4ad0-a3a9-3738b3c67a19",
+          "source_type": "MEMORY",
+          "score": 0.6148648221297979,
+          "snippet": "[Meko-Tx corrective lesson]\nEntity key: api:auth/token-format\nRejected version: 5b836be5-22a4-4ca3-a855-8e45cb7ea78f\nRejected premise: Auth uses JWT (v1).\nReason: JWT revoked\nCorrection: Use opaque OAuth tokens.\nScope: d"
+        },
+        {
+          "rank": 2,
+          "source_id": "08eed88e-bdf8-4b3e-9ebf-d8b7f2d26537",
+          "source_type": "MEMORY",
+          "score": 0.5861319093103958,
+          "snippet": "[Meko-Tx e2e] Auth service uses JWT tokens (v1 decision). Entity: api:auth/token-format."
+        },
+        {
+          "rank": 3,
+          "source_id": "98902dfb-45b1-4e16-92d2-bd99e600b77c",
+          "source_type": "MEMORY",
+          "score": 0.586120740223933,
+          "snippet": "[Meko-Tx e2e] Auth service uses JWT tokens (v1 decision). Entity: api:auth/token-format."
+        },
+        {
+          "rank": 4,
+          "source_id": "29a62353-44a7-49de-80c0-a6b2a5c973c8",
+          "source_type": "MEMORY",
+          "score": 0.5516470245321635,
+          "snippet": "[Meko-Tx E2E] Auth service uses JWT tokens (v1). Entity: api:auth/token-format."
+        },
+        {
+          "rank": 5,
+          "source_id": "4df4789e-cea9-4a2b-99bc-d81bbc93888c",
+          "source_type": "MEMORY",
+          "score": 0.4933323072317364,
+          "snippet": "[Meko-Tx commit publication]\nCommit: 5dcecb8e-60ec-48b5-a003-8f2f37be61d6\nRun: eb275414-9a92-4cfe-95ea-6866c820174d\nAgent: live-client-a\nMessage: Switch to opaque OAuth tokens.\n- api:auth/token-format: Auth uses opaque O"
+        },
+        {
+          "rank": 6,
+          "source_id": "f0dc31bc-a9f9-4b0b-9fdd-f58f88762e24",
+          "source_type": "MEMORY",
+          "score": 0.36261590613538475,
+          "snippet": "[Meko-Tx corrective lesson test 6dfdc7cc64] For payments-platform auth token format: DO NOT use JWT for service-to-service auth. The JWT decision was invalidated. Use opaque OAuth access tokens validated by the central i"
+        }
+      ]
+    },
+    {
+      "run": 4,
+      "query": "payments-platform auth token format JWT or opaque OAuth corrective lesson decision:auth/token-format",
+      "retrieved": true,
+      "rank": 6,
+      "result_count": 6,
+      "result_source_ids": [
+        "3ab812a7-c120-4ad0-a3a9-3738b3c67a19",
+        "08eed88e-bdf8-4b3e-9ebf-d8b7f2d26537",
+        "98902dfb-45b1-4e16-92d2-bd99e600b77c",
+        "29a62353-44a7-49de-80c0-a6b2a5c973c8",
+        "4df4789e-cea9-4a2b-99bc-d81bbc93888c",
+        "f0dc31bc-a9f9-4b0b-9fdd-f58f88762e24"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "source_id": "3ab812a7-c120-4ad0-a3a9-3738b3c67a19",
+          "source_type": "MEMORY",
+          "score": 0.6148648221297979,
+          "snippet": "[Meko-Tx corrective lesson]\nEntity key: api:auth/token-format\nRejected version: 5b836be5-22a4-4ca3-a855-8e45cb7ea78f\nRejected premise: Auth uses JWT (v1).\nReason: JWT revoked\nCorrection: Use opaque OAuth tokens.\nScope: d"
+        },
+        {
+          "rank": 2,
+          "source_id": "08eed88e-bdf8-4b3e-9ebf-d8b7f2d26537",
+          "source_type": "MEMORY",
+          "score": 0.5861319093103958,
+          "snippet": "[Meko-Tx e2e] Auth service uses JWT tokens (v1 decision). Entity: api:auth/token-format."
+        },
+        {
+          "rank": 3,
+          "source_id": "98902dfb-45b1-4e16-92d2-bd99e600b77c",
+          "source_type": "MEMORY",
+          "score": 0.586120740223933,
+          "snippet": "[Meko-Tx e2e] Auth service uses JWT tokens (v1 decision). Entity: api:auth/token-format."
+        },
+        {
+          "rank": 4,
+          "source_id": "29a62353-44a7-49de-80c0-a6b2a5c973c8",
+          "source_type": "MEMORY",
+          "score": 0.5516470245321635,
+          "snippet": "[Meko-Tx E2E] Auth service uses JWT tokens (v1). Entity: api:auth/token-format."
+        },
+        {
+          "rank": 5,
+          "source_id": "4df4789e-cea9-4a2b-99bc-d81bbc93888c",
+          "source_type": "MEMORY",
+          "score": 0.4933323072317364,
+          "snippet": "[Meko-Tx commit publication]\nCommit: 5dcecb8e-60ec-48b5-a003-8f2f37be61d6\nRun: eb275414-9a92-4cfe-95ea-6866c820174d\nAgent: live-client-a\nMessage: Switch to opaque OAuth tokens.\n- api:auth/token-format: Auth uses opaque O"
+        },
+        {
+          "rank": 6,
+          "source_id": "f0dc31bc-a9f9-4b0b-9fdd-f58f88762e24",
+          "source_type": "MEMORY",
+          "score": 0.36261590613538475,
+          "snippet": "[Meko-Tx corrective lesson test 6dfdc7cc64] For payments-platform auth token format: DO NOT use JWT for service-to-service auth. The JWT decision was invalidated. Use opaque OAuth access tokens validated by the central i"
+        }
+      ]
+    },
+    {
+      "run": 5,
+      "query": "payments-platform auth token format JWT or opaque OAuth corrective lesson decision:auth/token-format",
+      "retrieved": true,
+      "rank": 6,
+      "result_count": 6,
+      "result_source_ids": [
+        "3ab812a7-c120-4ad0-a3a9-3738b3c67a19",
+        "08eed88e-bdf8-4b3e-9ebf-d8b7f2d26537",
+        "98902dfb-45b1-4e16-92d2-bd99e600b77c",
+        "29a62353-44a7-49de-80c0-a6b2a5c973c8",
+        "4df4789e-cea9-4a2b-99bc-d81bbc93888c",
+        "f0dc31bc-a9f9-4b0b-9fdd-f58f88762e24"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "source_id": "3ab812a7-c120-4ad0-a3a9-3738b3c67a19",
+          "source_type": "MEMORY",
+          "score": 0.6148217560625223,
+          "snippet": "[Meko-Tx corrective lesson]\nEntity key: api:auth/token-format\nRejected version: 5b836be5-22a4-4ca3-a855-8e45cb7ea78f\nRejected premise: Auth uses JWT (v1).\nReason: JWT revoked\nCorrection: Use opaque OAuth tokens.\nScope: d"
+        },
+        {
+          "rank": 2,
+          "source_id": "08eed88e-bdf8-4b3e-9ebf-d8b7f2d26537",
+          "source_type": "MEMORY",
+          "score": 0.5860829786279863,
+          "snippet": "[Meko-Tx e2e] Auth service uses JWT tokens (v1 decision). Entity: api:auth/token-format."
+        },
+        {
+          "rank": 3,
+          "source_id": "98902dfb-45b1-4e16-92d2-bd99e600b77c",
+          "source_type": "MEMORY",
+          "score": 0.5860717659797855,
+          "snippet": "[Meko-Tx e2e] Auth service uses JWT tokens (v1 decision). Entity: api:auth/token-format."
+        },
+        {
+          "rank": 4,
+          "source_id": "29a62353-44a7-49de-80c0-a6b2a5c973c8",
+          "source_type": "MEMORY",
+          "score": 0.5515861439859622,
+          "snippet": "[Meko-Tx E2E] Auth service uses JWT tokens (v1). Entity: api:auth/token-format."
+        },
+        {
+          "rank": 5,
+          "source_id": "4df4789e-cea9-4a2b-99bc-d81bbc93888c",
+          "source_type": "MEMORY",
+          "score": 0.49329438223144484,
+          "snippet": "[Meko-Tx commit publication]\nCommit: 5dcecb8e-60ec-48b5-a003-8f2f37be61d6\nRun: eb275414-9a92-4cfe-95ea-6866c820174d\nAgent: live-client-a\nMessage: Switch to opaque OAuth tokens.\n- api:auth/token-format: Auth uses opaque O"
+        },
+        {
+          "rank": 6,
+          "source_id": "f0dc31bc-a9f9-4b0b-9fdd-f58f88762e24",
+          "source_type": "MEMORY",
+          "score": 0.3625950875756172,
+          "snippet": "[Meko-Tx corrective lesson test 6dfdc7cc64] For payments-platform auth token format: DO NOT use JWT for service-to-service auth. The JWT decision was invalidated. Use opaque OAuth access tokens validated by the central i"
+        }
+      ]
+    },
+    {
+      "run": 6,
+      "query": "payments-platform auth token format JWT or opaque OAuth corrective lesson decision:auth/token-format",
+      "retrieved": true,
+      "rank": 6,
+      "result_count": 6,
+      "result_source_ids": [
+        "3ab812a7-c120-4ad0-a3a9-3738b3c67a19",
+        "08eed88e-bdf8-4b3e-9ebf-d8b7f2d26537",
+        "98902dfb-45b1-4e16-92d2-bd99e600b77c",
+        "29a62353-44a7-49de-80c0-a6b2a5c973c8",
+        "4df4789e-cea9-4a2b-99bc-d81bbc93888c",
+        "f0dc31bc-a9f9-4b0b-9fdd-f58f88762e24"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "source_id": "3ab812a7-c120-4ad0-a3a9-3738b3c67a19",
+          "source_type": "MEMORY",
+          "score": 0.6148648221297979,
+          "snippet": "[Meko-Tx corrective lesson]\nEntity key: api:auth/token-format\nRejected version: 5b836be5-22a4-4ca3-a855-8e45cb7ea78f\nRejected premise: Auth uses JWT (v1).\nReason: JWT revoked\nCorrection: Use opaque OAuth tokens.\nScope: d"
+        },
+        {
+          "rank": 2,
+          "source_id": "08eed88e-bdf8-4b3e-9ebf-d8b7f2d26537",
+          "source_type": "MEMORY",
+          "score": 0.5861319093103958,
+          "snippet": "[Meko-Tx e2e] Auth service uses JWT tokens (v1 decision). Entity: api:auth/token-format."
+        },
+        {
+          "rank": 3,
+          "source_id": "98902dfb-45b1-4e16-92d2-bd99e600b77c",
+          "source_type": "MEMORY",
+          "score": 0.586120740223933,
+          "snippet": "[Meko-Tx e2e] Auth service uses JWT tokens (v1 decision). Entity: api:auth/token-format."
+        },
+        {
+          "rank": 4,
+          "source_id": "29a62353-44a7-49de-80c0-a6b2a5c973c8",
+          "source_type": "MEMORY",
+          "score": 0.5516470245321635,
+          "snippet": "[Meko-Tx E2E] Auth service uses JWT tokens (v1). Entity: api:auth/token-format."
+        },
+        {
+          "rank": 5,
+          "source_id": "4df4789e-cea9-4a2b-99bc-d81bbc93888c",
+          "source_type": "MEMORY",
+          "score": 0.4933323072317364,
+          "snippet": "[Meko-Tx commit publication]\nCommit: 5dcecb8e-60ec-48b5-a003-8f2f37be61d6\nRun: eb275414-9a92-4cfe-95ea-6866c820174d\nAgent: live-client-a\nMessage: Switch to opaque OAuth tokens.\n- api:auth/token-format: Auth uses opaque O"
+        },
+        {
+          "rank": 6,
+          "source_id": "f0dc31bc-a9f9-4b0b-9fdd-f58f88762e24",
+          "source_type": "MEMORY",
+          "score": 0.36261590613538475,
+          "snippet": "[Meko-Tx corrective lesson test 6dfdc7cc64] For payments-platform auth token format: DO NOT use JWT for service-to-service auth. The JWT decision was invalidated. Use opaque OAuth access tokens validated by the central i"
+        }
+      ]
+    },
+    {
+      "run": 7,
+      "query": "payments-platform auth token format JWT or opaque OAuth corrective lesson decision:auth/token-format",
+      "retrieved": true,
+      "rank": 6,
+      "result_count": 6,
+      "result_source_ids": [
+        "3ab812a7-c120-4ad0-a3a9-3738b3c67a19",
+        "08eed88e-bdf8-4b3e-9ebf-d8b7f2d26537",
+        "98902dfb-45b1-4e16-92d2-bd99e600b77c",
+        "29a62353-44a7-49de-80c0-a6b2a5c973c8",
+        "4df4789e-cea9-4a2b-99bc-d81bbc93888c",
+        "f0dc31bc-a9f9-4b0b-9fdd-f58f88762e24"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "source_id": "3ab812a7-c120-4ad0-a3a9-3738b3c67a19",
+          "source_type": "MEMORY",
+          "score": 0.6148648221297979,
+          "snippet": "[Meko-Tx corrective lesson]\nEntity key: api:auth/token-format\nRejected version: 5b836be5-22a4-4ca3-a855-8e45cb7ea78f\nRejected premise: Auth uses JWT (v1).\nReason: JWT revoked\nCorrection: Use opaque OAuth tokens.\nScope: d"
+        },
+        {
+          "rank": 2,
+          "source_id": "08eed88e-bdf8-4b3e-9ebf-d8b7f2d26537",
+          "source_type": "MEMORY",
+          "score": 0.5861319093103958,
+          "snippet": "[Meko-Tx e2e] Auth service uses JWT tokens (v1 decision). Entity: api:auth/token-format."
+        },
+        {
+          "rank": 3,
+          "source_id": "98902dfb-45b1-4e16-92d2-bd99e600b77c",
+          "source_type": "MEMORY",
+          "score": 0.586120740223933,
+          "snippet": "[Meko-Tx e2e] Auth service uses JWT tokens (v1 decision). Entity: api:auth/token-format."
+        },
+        {
+          "rank": 4,
+          "source_id": "29a62353-44a7-49de-80c0-a6b2a5c973c8",
+          "source_type": "MEMORY",
+          "score": 0.5516470245321635,
+          "snippet": "[Meko-Tx E2E] Auth service uses JWT tokens (v1). Entity: api:auth/token-format."
+        },
+        {
+          "rank": 5,
+          "source_id": "4df4789e-cea9-4a2b-99bc-d81bbc93888c",
+          "source_type": "MEMORY",
+          "score": 0.4933323072317364,
+          "snippet": "[Meko-Tx commit publication]\nCommit: 5dcecb8e-60ec-48b5-a003-8f2f37be61d6\nRun: eb275414-9a92-4cfe-95ea-6866c820174d\nAgent: live-client-a\nMessage: Switch to opaque OAuth tokens.\n- api:auth/token-format: Auth uses opaque O"
+        },
+        {
+          "rank": 6,
+          "source_id": "f0dc31bc-a9f9-4b0b-9fdd-f58f88762e24",
+          "source_type": "MEMORY",
+          "score": 0.36261590613538475,
+          "snippet": "[Meko-Tx corrective lesson test 6dfdc7cc64] For payments-platform auth token format: DO NOT use JWT for service-to-service auth. The JWT decision was invalidated. Use opaque OAuth access tokens validated by the central i"
+        }
+      ]
+    },
+    {
+      "run": 8,
+      "query": "payments-platform auth token format JWT or opaque OAuth corrective lesson decision:auth/token-format",
+      "retrieved": true,
+      "rank": 6,
+      "result_count": 6,
+      "result_source_ids": [
+        "3ab812a7-c120-4ad0-a3a9-3738b3c67a19",
+        "08eed88e-bdf8-4b3e-9ebf-d8b7f2d26537",
+        "98902dfb-45b1-4e16-92d2-bd99e600b77c",
+        "29a62353-44a7-49de-80c0-a6b2a5c973c8",
+        "4df4789e-cea9-4a2b-99bc-d81bbc93888c",
+        "f0dc31bc-a9f9-4b0b-9fdd-f58f88762e24"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "source_id": "3ab812a7-c120-4ad0-a3a9-3738b3c67a19",
+          "source_type": "MEMORY",
+          "score": 0.6148499449428451,
+          "snippet": "[Meko-Tx corrective lesson]\nEntity key: api:auth/token-format\nRejected version: 5b836be5-22a4-4ca3-a855-8e45cb7ea78f\nRejected premise: Auth uses JWT (v1).\nReason: JWT revoked\nCorrection: Use opaque OAuth tokens.\nScope: d"
+        },
+        {
+          "rank": 2,
+          "source_id": "08eed88e-bdf8-4b3e-9ebf-d8b7f2d26537",
+          "source_type": "MEMORY",
+          "score": 0.586129003602392,
+          "snippet": "[Meko-Tx e2e] Auth service uses JWT tokens (v1 decision). Entity: api:auth/token-format."
+        },
+        {
+          "rank": 3,
+          "source_id": "98902dfb-45b1-4e16-92d2-bd99e600b77c",
+          "source_type": "MEMORY",
+          "score": 0.586117831332075,
+          "snippet": "[Meko-Tx e2e] Auth service uses JWT tokens (v1 decision). Entity: api:auth/token-format."
+        },
+        {
+          "rank": 4,
+          "source_id": "29a62353-44a7-49de-80c0-a6b2a5c973c8",
+          "source_type": "MEMORY",
+          "score": 0.5516667971995277,
+          "snippet": "[Meko-Tx E2E] Auth service uses JWT tokens (v1). Entity: api:auth/token-format."
+        },
+        {
+          "rank": 5,
+          "source_id": "4df4789e-cea9-4a2b-99bc-d81bbc93888c",
+          "source_type": "MEMORY",
+          "score": 0.49334387976773697,
+          "snippet": "[Meko-Tx commit publication]\nCommit: 5dcecb8e-60ec-48b5-a003-8f2f37be61d6\nRun: eb275414-9a92-4cfe-95ea-6866c820174d\nAgent: live-client-a\nMessage: Switch to opaque OAuth tokens.\n- api:auth/token-format: Auth uses opaque O"
+        },
+        {
+          "rank": 6,
+          "source_id": "f0dc31bc-a9f9-4b0b-9fdd-f58f88762e24",
+          "source_type": "MEMORY",
+          "score": 0.3626007477218143,
+          "snippet": "[Meko-Tx corrective lesson test 6dfdc7cc64] For payments-platform auth token format: DO NOT use JWT for service-to-service auth. The JWT decision was invalidated. Use opaque OAuth access tokens validated by the central i"
+        }
+      ]
+    },
+    {
+      "run": 9,
+      "query": "payments-platform auth token format JWT or opaque OAuth corrective lesson decision:auth/token-format",
+      "retrieved": true,
+      "rank": 6,
+      "result_count": 6,
+      "result_source_ids": [
+        "3ab812a7-c120-4ad0-a3a9-3738b3c67a19",
+        "08eed88e-bdf8-4b3e-9ebf-d8b7f2d26537",
+        "98902dfb-45b1-4e16-92d2-bd99e600b77c",
+        "29a62353-44a7-49de-80c0-a6b2a5c973c8",
+        "4df4789e-cea9-4a2b-99bc-d81bbc93888c",
+        "f0dc31bc-a9f9-4b0b-9fdd-f58f88762e24"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "source_id": "3ab812a7-c120-4ad0-a3a9-3738b3c67a19",
+          "source_type": "MEMORY",
+          "score": 0.6148217560625223,
+          "snippet": "[Meko-Tx corrective lesson]\nEntity key: api:auth/token-format\nRejected version: 5b836be5-22a4-4ca3-a855-8e45cb7ea78f\nRejected premise: Auth uses JWT (v1).\nReason: JWT revoked\nCorrection: Use opaque OAuth tokens.\nScope: d"
+        },
+        {
+          "rank": 2,
+          "source_id": "08eed88e-bdf8-4b3e-9ebf-d8b7f2d26537",
+          "source_type": "MEMORY",
+          "score": 0.5860829786279863,
+          "snippet": "[Meko-Tx e2e] Auth service uses JWT tokens (v1 decision). Entity: api:auth/token-format."
+        },
+        {
+          "rank": 3,
+          "source_id": "98902dfb-45b1-4e16-92d2-bd99e600b77c",
+          "source_type": "MEMORY",
+          "score": 0.5860717659797855,
+          "snippet": "[Meko-Tx e2e] Auth service uses JWT tokens (v1 decision). Entity: api:auth/token-format."
+        },
+        {
+          "rank": 4,
+          "source_id": "29a62353-44a7-49de-80c0-a6b2a5c973c8",
+          "source_type": "MEMORY",
+          "score": 0.5515861439859622,
+          "snippet": "[Meko-Tx E2E] Auth service uses JWT tokens (v1). Entity: api:auth/token-format."
+        },
+        {
+          "rank": 5,
+          "source_id": "4df4789e-cea9-4a2b-99bc-d81bbc93888c",
+          "source_type": "MEMORY",
+          "score": 0.49329438223144484,
+          "snippet": "[Meko-Tx commit publication]\nCommit: 5dcecb8e-60ec-48b5-a003-8f2f37be61d6\nRun: eb275414-9a92-4cfe-95ea-6866c820174d\nAgent: live-client-a\nMessage: Switch to opaque OAuth tokens.\n- api:auth/token-format: Auth uses opaque O"
+        },
+        {
+          "rank": 6,
+          "source_id": "f0dc31bc-a9f9-4b0b-9fdd-f58f88762e24",
+          "source_type": "MEMORY",
+          "score": 0.3625950875756172,
+          "snippet": "[Meko-Tx corrective lesson test 6dfdc7cc64] For payments-platform auth token format: DO NOT use JWT for service-to-service auth. The JWT decision was invalidated. Use opaque OAuth access tokens validated by the central i"
+        }
+      ]
+    },
+    {
+      "run": 10,
+      "query": "payments-platform auth token format JWT or opaque OAuth corrective lesson decision:auth/token-format",
+      "retrieved": true,
+      "rank": 6,
+      "result_count": 6,
+      "result_source_ids": [
+        "3ab812a7-c120-4ad0-a3a9-3738b3c67a19",
+        "08eed88e-bdf8-4b3e-9ebf-d8b7f2d26537",
+        "98902dfb-45b1-4e16-92d2-bd99e600b77c",
+        "29a62353-44a7-49de-80c0-a6b2a5c973c8",
+        "4df4789e-cea9-4a2b-99bc-d81bbc93888c",
+        "f0dc31bc-a9f9-4b0b-9fdd-f58f88762e24"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "source_id": "3ab812a7-c120-4ad0-a3a9-3738b3c67a19",
+          "source_type": "MEMORY",
+          "score": 0.6148217560625223,
+          "snippet": "[Meko-Tx corrective lesson]\nEntity key: api:auth/token-format\nRejected version: 5b836be5-22a4-4ca3-a855-8e45cb7ea78f\nRejected premise: Auth uses JWT (v1).\nReason: JWT revoked\nCorrection: Use opaque OAuth tokens.\nScope: d"
+        },
+        {
+          "rank": 2,
+          "source_id": "08eed88e-bdf8-4b3e-9ebf-d8b7f2d26537",
+          "source_type": "MEMORY",
+          "score": 0.5860829786279863,
+          "snippet": "[Meko-Tx e2e] Auth service uses JWT tokens (v1 decision). Entity: api:auth/token-format."
+        },
+        {
+          "rank": 3,
+          "source_id": "98902dfb-45b1-4e16-92d2-bd99e600b77c",
+          "source_type": "MEMORY",
+          "score": 0.5860717659797855,
+          "snippet": "[Meko-Tx e2e] Auth service uses JWT tokens (v1 decision). Entity: api:auth/token-format."
+        },
+        {
+          "rank": 4,
+          "source_id": "29a62353-44a7-49de-80c0-a6b2a5c973c8",
+          "source_type": "MEMORY",
+          "score": 0.5515861439859622,
+          "snippet": "[Meko-Tx E2E] Auth service uses JWT tokens (v1). Entity: api:auth/token-format."
+        },
+        {
+          "rank": 5,
+          "source_id": "4df4789e-cea9-4a2b-99bc-d81bbc93888c",
+          "source_type": "MEMORY",
+          "score": 0.49329438223144484,
+          "snippet": "[Meko-Tx commit publication]\nCommit: 5dcecb8e-60ec-48b5-a003-8f2f37be61d6\nRun: eb275414-9a92-4cfe-95ea-6866c820174d\nAgent: live-client-a\nMessage: Switch to opaque OAuth tokens.\n- api:auth/token-format: Auth uses opaque O"
+        },
+        {
+          "rank": 6,
+          "source_id": "f0dc31bc-a9f9-4b0b-9fdd-f58f88762e24",
+          "source_type": "MEMORY",
+          "score": 0.3625950875756172,
+          "snippet": "[Meko-Tx corrective lesson test 6dfdc7cc64] For payments-platform auth token format: DO NOT use JWT for service-to-service auth. The JWT decision was invalidated. Use opaque OAuth access tokens validated by the central i"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "S19",
+  "title": "Commit blocked when dependency was never read (no search)",
+  "keys": [
+    "api:quota"
+  ],
+  "seed": [
+    {
+      "ref": "v1",
+      "key": "api:quota",
+      "text": "quota 100",
+      "source": "mem-q1"
+    }
+  ],
+  "steps": [
+    {
+      "op": "start",
+      "run": "r1",
+      "agent": "A"
+    },
+    {
+      "op": "commit",
+      "run": "r1",
+      "depends_on": [
+        "v1"
+      ],
+      "writes": [
+        {
+          "ref": "v2",
+          "key": "api:quota",
+          "expected": "v1"
+        }
+      ],
+      "artifacts": [
+        {
+          "ref": "a1",
+          "path": "quota.py"
+        }
+      ],
+      "expect": "conflicted"
+    }
+  ],
+  "expected_final": {
+    "active_versions": [
+      "v1"
+    ]
+  }
+}

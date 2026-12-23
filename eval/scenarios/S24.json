@@ -1,0 +1,66 @@
+{
+  "id": "S24",
+  "title": "Two commits create the same brand-new entity key - second blocked",
+  "keys": [
+    "code:new/thing"
+  ],
+  "seed": [],
+  "steps": [
+    {
+      "op": "start",
+      "run": "r1",
+      "agent": "A"
+    },
+    {
+      "op": "start",
+      "run": "r2",
+      "agent": "B"
+    },
+    {
+      "op": "commit",
+      "run": "r1",
+      "depends_on": [],
+      "writes": [
+        {
+          "ref": "v1",
+          "key": "code:new/thing",
+          "expected": null
+        }
+      ],
+      "artifacts": [
+        {
+          "ref": "a1",
+          "path": "thing.py"
+        }
+      ],
+      "expect": "committed"
+    },
+    {
+      "op": "commit",
+      "run": "r2",
+      "depends_on": [],
+      "writes": [
+        {
+          "ref": "v2",
+          "key": "code:new/thing",
+          "expected": null
+        }
+      ],
+      "artifacts": [
+        {
+          "ref": "a2",
+          "path": "thing2.py"
+        }
+      ],
+      "expect": "conflicted"
+    }
+  ],
+  "expected_final": {
+    "active_versions": [
+      "v1"
+    ],
+    "active_artifacts": [
+      "a1"
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "id": "S13",
+  "title": "Invalidation does not taint unrelated artifacts or runs",
+  "keys": [
+    "api:auth/token-format",
+    "code:auth/middleware",
+    "doc:readme"
+  ],
+  "seed": [
+    {
+      "ref": "v1",
+      "key": "api:auth/token-format",
+      "text": "Auth uses JWT",
+      "source": "mem-1"
+    },
+    {
+      "ref": "vrd",
+      "key": "doc:readme",
+      "text": "readme",
+      "source": "mem-rd"
+    }
+  ],
+  "steps": [
+    {
+      "op": "start",
+      "run": "r1",
+      "agent": "A"
+    },
+    {
+      "op": "search",
+      "run": "r1",
+      "returns": [
+        "mem-1"
+      ]
+    },
+    {
+      "op": "commit",
+      "run": "r1",
+      "depends_on": [
+        "v1"
+      ],
+      "writes": [
+        {
+          "ref": "mw1",
+          "key": "code:auth/middleware",
+          "expected": null
+        }
+      ],
+      "artifacts": [
+        {
+          "ref": "a1",
+          "path": "middleware.py"
+        }
+      ],
+      "expect": "committed"
+    },
+    {
+      "op": "start",
+      "run": "r2",
+      "agent": "B"
+    },
+    {
+      "op": "search",
+      "run": "r2",
+      "returns": [
+        "mem-rd"
+      ]
+    },
+    {
+      "op": "commit",
+      "run": "r2",
+      "depends_on": [
+        "vrd"
+      ],
+      "writes": [
+        {
+          "ref": "vrd2",
+          "key": "doc:readme",
+          "expected": "vrd"
+        }
+      ],
+      "artifacts": [
+        {
+          "ref": "a2",
+          "path": "README.md"
+        }
+      ],
+      "expect": "committed"
+    },
+    {
+      "op": "invalidate",
+      "version": "v1",
+      "reason": "bad"
+    }
+  ],
+  "expected_final": {
+    "active_versions": [
+      "mw1",
+      "vrd2"
+    ],
+    "quarantined_versions": [
+      "v1"
+    ],
+    "stale_artifacts": [
+      "a1"
+    ],
+    "active_artifacts": [
+      "a2"
+    ],
+    "tainted_runs": [
+      "r1"
+    ],
+    "committed_runs": [
+      "r2"
+    ]
+  }
+}

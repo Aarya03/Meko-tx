@@ -1,0 +1,94 @@
+{
+  "id": "S02",
+  "title": "Second commit uses stale base version after first commit lands",
+  "keys": [
+    "code:api/users"
+  ],
+  "seed": [
+    {
+      "ref": "v1",
+      "key": "code:api/users",
+      "text": "Users API v1",
+      "source": "mem-u1"
+    }
+  ],
+  "steps": [
+    {
+      "op": "start",
+      "run": "r1",
+      "agent": "A"
+    },
+    {
+      "op": "search",
+      "run": "r1",
+      "returns": [
+        "mem-u1"
+      ]
+    },
+    {
+      "op": "start",
+      "run": "r2",
+      "agent": "B"
+    },
+    {
+      "op": "search",
+      "run": "r2",
+      "returns": [
+        "mem-u1"
+      ]
+    },
+    {
+      "op": "commit",
+      "run": "r1",
+      "depends_on": [
+        "v1"
+      ],
+      "writes": [
+        {
+          "ref": "v2",
+          "key": "code:api/users",
+          "expected": "v1"
+        }
+      ],
+      "artifacts": [
+        {
+          "ref": "a1",
+          "path": "users.py"
+        }
+      ],
+      "expect": "committed"
+    },
+    {
+      "op": "commit",
+      "run": "r2",
+      "depends_on": [
+        "v1"
+      ],
+      "writes": [
+        {
+          "ref": "v3",
+          "key": "code:api/users",
+          "expected": "v1"
+        }
+      ],
+      "artifacts": [
+        {
+          "ref": "a2",
+          "path": "users.py"
+        }
+      ],
+      "expect": "conflicted"
+    }
+  ],
+  "expected_final": {
+    "active_versions": [
+      "v2"
+    ],
+    "quarantined_versions": [],
+    "stale_artifacts": [],
+    "active_artifacts": [
+      "a1"
+    ],
+    "tainted_runs": []
+  }
+}

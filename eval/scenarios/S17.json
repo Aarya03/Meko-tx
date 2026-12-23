@@ -1,0 +1,117 @@
+{
+  "id": "S17",
+  "title": "Only direct readers/depended runs of invalidated version are tainted",
+  "keys": [
+    "api:auth/token-format",
+    "code:auth/middleware",
+    "code:other"
+  ],
+  "seed": [
+    {
+      "ref": "v1",
+      "key": "api:auth/token-format",
+      "text": "Auth uses JWT",
+      "source": "mem-1"
+    },
+    {
+      "ref": "vo",
+      "key": "code:other",
+      "text": "other v1",
+      "source": "mem-o"
+    }
+  ],
+  "steps": [
+    {
+      "op": "start",
+      "run": "r1",
+      "agent": "A"
+    },
+    {
+      "op": "search",
+      "run": "r1",
+      "returns": [
+        "mem-1"
+      ]
+    },
+    {
+      "op": "commit",
+      "run": "r1",
+      "depends_on": [
+        "v1"
+      ],
+      "writes": [
+        {
+          "ref": "mw1",
+          "key": "code:auth/middleware",
+          "expected": null
+        }
+      ],
+      "artifacts": [
+        {
+          "ref": "a1",
+          "path": "middleware.py"
+        }
+      ],
+      "expect": "committed"
+    },
+    {
+      "op": "start",
+      "run": "r2",
+      "agent": "B"
+    },
+    {
+      "op": "search",
+      "run": "r2",
+      "returns": [
+        "mem-o"
+      ]
+    },
+    {
+      "op": "commit",
+      "run": "r2",
+      "depends_on": [
+        "vo"
+      ],
+      "writes": [
+        {
+          "ref": "vo2",
+          "key": "code:other",
+          "expected": "vo"
+        }
+      ],
+      "artifacts": [
+        {
+          "ref": "a2",
+          "path": "other.py"
+        }
+      ],
+      "expect": "committed"
+    },
+    {
+      "op": "invalidate",
+      "version": "v1",
+      "reason": "bad"
+    }
+  ],
+  "expected_final": {
+    "active_versions": [
+      "mw1",
+      "vo2"
+    ],
+    "quarantined_versions": [
+      "v1"
+    ],
+    "stale_artifacts": [
+      "a1"
+    ],
+    "active_artifacts": [
+      "a2"
+    ],
+    "tainted_runs": [
+      "r1"
+    ],
+    "committed_runs": [
+      "r2"
+    ]
+  }
+}

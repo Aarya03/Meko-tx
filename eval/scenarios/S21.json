@@ -1,0 +1,80 @@
+{
+  "id": "S21",
+  "title": "Same commit retried after timeout returns same committed response",
+  "keys": [
+    "code:retry"
+  ],
+  "seed": [
+    {
+      "ref": "v1",
+      "key": "code:retry",
+      "text": "v1",
+      "source": "mem-ret"
+    }
+  ],
+  "steps": [
+    {
+      "op": "start",
+      "run": "r1",
+      "agent": "A"
+    },
+    {
+      "op": "search",
+      "run": "r1",
+      "returns": [
+        "mem-ret"
+      ]
+    },
+    {
+      "op": "commit",
+      "run": "r1",
+      "depends_on": [
+        "v1"
+      ],
+      "writes": [
+        {
+          "ref": "v2",
+          "key": "code:retry",
+          "expected": "v1"
+        }
+      ],
+      "artifacts": [
+        {
+          "ref": "a1",
+          "path": "retry.py"
+        }
+      ],
+      "expect": "committed",
+      "idempotency_key": "fixed-key-s21"
+    },
+    {
+      "op": "commit",
+      "run": "r1",
+      "depends_on": [
+        "v1"
+      ],
+      "writes": [
+        {
+          "ref": "v2b",
+          "key": "code:retry",
+          "expected": "v1"
+        }
+      ],
+      "artifacts": [
+        {
+          "ref": "a1b",
+          "path": "retry.py"
+        }
+      ],
+      "expect": "committed",
+      "idempotency_key": "fixed-key-s21"
+    }
+  ],
+  "expected_final": {
+    "active_versions": [
+      "v2"
+    ],
+    "active_version_count": 1,
+    "quarantined_version_count": 0
+  }
+}

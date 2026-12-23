@@ -1,0 +1,101 @@
+{
+  "id": "S16",
+  "title": "Invalidation propagates through version supersedes chain",
+  "keys": [
+    "api:auth/token-format",
+    "code:auth/middleware"
+  ],
+  "seed": [
+    {
+      "ref": "v1",
+      "key": "api:auth/token-format",
+      "text": "Auth uses JWT",
+      "source": "mem-1"
+    }
+  ],
+  "steps": [
+    {
+      "op": "start",
+      "run": "r1",
+      "agent": "A"
+    },
+    {
+      "op": "search",
+      "run": "r1",
+      "returns": [
+        "mem-1"
+      ]
+    },
+    {
+      "op": "commit",
+      "run": "r1",
+      "depends_on": [
+        "v1"
+      ],
+      "writes": [
+        {
+          "ref": "v2",
+          "key": "api:auth/token-format",
+          "expected": "v1"
+        }
+      ],
+      "artifacts": [],
+      "expect": "committed"
+    },
+    {
+      "op": "start",
+      "run": "r2",
+      "agent": "B"
+    },
+    {
+      "op": "search",
+      "run": "r2",
+      "returns": [
+        "mem-1"
+      ]
+    },
+    {
+      "op": "commit",
+      "run": "r2",
+      "depends_on": [],
+      "writes": [
+        {
+          "ref": "mw1",
+          "key": "code:auth/middleware",
+          "expected": null
+        }
+      ],
+      "artifacts": [
+        {
+          "ref": "a1",
+          "path": "middleware.py",
+          "derived_from": [
+            "v2"
+          ]
+        }
+      ],
+      "expect": "committed"
+    },
+    {
+      "op": "invalidate",
+      "version": "v1",
+      "reason": "root bad"
+    }
+  ],
+  "expected_final": {
+    "active_versions": [
+      "v2",
+      "mw1"
+    ],
+    "quarantined_versions": [
+      "v1"
+    ],
+    "stale_artifacts": [
+      "a1"
+    ],
+    "tainted_runs": [
+      "r1",
+      "r2"
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "id": "S22",
+  "title": "Same idempotency key with different body is rejected",
+  "keys": [
+    "code:idem"
+  ],
+  "seed": [
+    {
+      "ref": "v1",
+      "key": "code:idem",
+      "text": "v1",
+      "source": "mem-idem"
+    }
+  ],
+  "steps": [
+    {
+      "op": "start",
+      "run": "r1",
+      "agent": "A"
+    },
+    {
+      "op": "search",
+      "run": "r1",
+      "returns": [
+        "mem-idem"
+      ]
+    },
+    {
+      "op": "commit",
+      "run": "r1",
+      "depends_on": [
+        "v1"
+      ],
+      "writes": [
+        {
+          "ref": "v2",
+          "key": "code:idem",
+          "expected": "v1"
+        }
+      ],
+      "artifacts": [
+        {
+          "ref": "a1",
+          "path": "idem.py"
+        }
+      ],
+      "expect": "committed",
+      "idempotency_key": "fixed-key-s22"
+    },
+    {
+      "op": "commit",
+      "run": "r1",
+      "depends_on": [
+        "v1"
+      ],
+      "writes": [
+        {
+          "ref": "v3",
+          "key": "code:idem",
+          "expected": "v1"
+        }
+      ],
+      "artifacts": [
+        {
+          "ref": "a2",
+          "path": "DIFFERENT.py"
+        }
+      ],
+      "expect": "rejected",
+      "idempotency_key": "fixed-key-s22"
+    }
+  ],
+  "expected_final": {
+    "active_versions": [
+      "v2"
+    ]
+  }
+}

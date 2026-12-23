@@ -1,0 +1,48 @@
+{
+  "id": "S06",
+  "title": "Commit blocked when declared dependency was never read",
+  "keys": [
+    "code:foo"
+  ],
+  "seed": [
+    {
+      "ref": "v1",
+      "key": "code:foo",
+      "text": "foo v1",
+      "source": "mem-f1"
+    }
+  ],
+  "steps": [
+    {
+      "op": "start",
+      "run": "r1",
+      "agent": "A"
+    },
+    {
+      "op": "commit",
+      "run": "r1",
+      "depends_on": [
+        "v1"
+      ],
+      "writes": [
+        {
+          "ref": "v2",
+          "key": "code:foo",
+          "expected": "v1"
+        }
+      ],
+      "artifacts": [
+        {
+          "ref": "a1",
+          "path": "foo.py"
+        }
+      ],
+      "expect": "conflicted"
+    }
+  ],
+  "expected_final": {
+    "active_versions": [
+      "v1"
+    ]
+  }
+}

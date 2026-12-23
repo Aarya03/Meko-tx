@@ -1,0 +1,63 @@
+{
+  "id": "S20",
+  "title": "Commit blocked when depending on quarantined version (unmapped after invalidation)",
+  "keys": [
+    "decision:cache"
+  ],
+  "seed": [
+    {
+      "ref": "v1",
+      "key": "decision:cache",
+      "text": "use redis",
+      "source": "mem-c1"
+    }
+  ],
+  "steps": [
+    {
+      "op": "start",
+      "run": "r1",
+      "agent": "A"
+    },
+    {
+      "op": "search",
+      "run": "r1",
+      "returns": [
+        "mem-c1"
+      ]
+    },
+    {
+      "op": "invalidate",
+      "version": "v1",
+      "reason": "redis rejected"
+    },
+    {
+      "op": "commit",
+      "run": "r1",
+      "depends_on": [
+        "v1"
+      ],
+      "writes": [
+        {
+          "ref": "v2",
+          "key": "decision:cache",
+          "expected": "v1"
+        }
+      ],
+      "artifacts": [
+        {
+          "ref": "a1",
+          "path": "cache.py"
+        }
+      ],
+      "expect": "conflicted"
+    }
+  ],
+  "expected_final": {
+    "quarantined_versions": [
+      "v1"
+    ],
+    "conflicted_runs": [
+      "r1"
+    ]
+  }
+}

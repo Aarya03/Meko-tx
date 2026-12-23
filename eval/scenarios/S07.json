@@ -1,0 +1,101 @@
+{
+  "id": "S07",
+  "title": "Two agents update different keys - both allowed",
+  "keys": [
+    "doc:readme",
+    "code:search"
+  ],
+  "seed": [
+    {
+      "ref": "v1",
+      "key": "doc:readme",
+      "text": "readme v1",
+      "source": "mem-g1"
+    },
+    {
+      "ref": "v2",
+      "key": "code:search",
+      "text": "search v1",
+      "source": "mem-g2"
+    }
+  ],
+  "steps": [
+    {
+      "op": "start",
+      "run": "r1",
+      "agent": "A"
+    },
+    {
+      "op": "search",
+      "run": "r1",
+      "returns": [
+        "mem-g1"
+      ]
+    },
+    {
+      "op": "start",
+      "run": "r2",
+      "agent": "B"
+    },
+    {
+      "op": "search",
+      "run": "r2",
+      "returns": [
+        "mem-g2"
+      ]
+    },
+    {
+      "op": "commit",
+      "run": "r1",
+      "depends_on": [
+        "v1"
+      ],
+      "writes": [
+        {
+          "ref": "v1b",
+          "key": "doc:readme",
+          "expected": "v1"
+        }
+      ],
+      "artifacts": [
+        {
+          "ref": "a1",
+          "path": "README.md"
+        }
+      ],
+      "expect": "committed"
+    },
+    {
+      "op": "commit",
+      "run": "r2",
+      "depends_on": [
+        "v2"
+      ],
+      "writes": [
+        {
+          "ref": "v2b",
+          "key": "code:search",
+          "expected": "v2"
+        }
+      ],
+      "artifacts": [
+        {
+          "ref": "a2",
+          "path": "search.py"
+        }
+      ],
+      "expect": "committed"
+    }
+  ],
+  "expected_final": {
+    "active_versions": [
+      "v1b",
+      "v2b"
+    ],
+    "stale_artifacts": [],
+    "active_artifacts": [
+      "a1",
+      "a2"
+    ]
+  }
+}

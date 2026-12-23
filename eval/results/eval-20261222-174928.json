@@ -1,0 +1,66 @@
+{
+  "timestamp": "20261222-174928",
+  "database_url_masked": "host.docker.internal:5434/meko_tx",
+  "score": {
+    "scenarios_passed": 1,
+    "scenarios_total": 1,
+    "stale_commits_blocked": 0,
+    "stale_commits_should_block": 0,
+    "false_conflicts": 0,
+    "commits_should_succeed": 2,
+    "impact_recall": null,
+    "impact_precision": null,
+    "impact_expected_items": 0,
+    "impact_correct_items": 0,
+    "partial_writes": 0
+  },
+  "race": null,
+  "scenarios": [
+    {
+      "id": "S25",
+      "title": "One commit writing two keys, then retried: one commit, two versions, no duplicates",
+      "passed": true,
+      "final_ok": true,
+      "error": null,
+      "final_mismatches": [],
+      "steps": [
+        {
+          "op": "1:start",
+          "ok": true,
+          "detail": "run=r1 tx=a2ddca73-4d7c-4ca0-8a95-e5952cd4b2cf",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "2:search",
+          "ok": true,
+          "detail": "run=r1 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "3:search",
+          "ok": true,
+          "detail": "run=r1 results=1",
+          "expected": null,
+          "actual": null
+        },
+        {
+          "op": "4:commit",
+          "ok": true,
+          "detail": "run=r1 status=committed",
+          "expected": "committed",
+          "actual": "committed"
+        },
+        {
+          "op": "5:commit",
+          "ok": true,
+          "detail": "run=r1 status=committed replayed=true",
+          "expected": "committed",
+          "actual": "committed"
+        }
+      ]
+    }
+  ],
+  "report_text": "Meko-Tx Eval Report\nDate: 2026-12-22T17:49:28.494335+00:00\n\nScenarios passed:        1 / 1\nStale commits blocked:   0 / 0\nFalse conflicts:         0 / 2\nImpact recall:           0 / 0\nImpact precision:        0 / 0\nPartial writes:          0\nRace test:               (not run)\nLesson retrieved:        (manual / live Meko smoke verified separately)\nLesson followed:         (manual)\n\nFailures and causes:\n- none\n\nLimits: synthetic, self-labelled cases; Meko mocked except in the live lesson smoke. DB-backed run used Postgres/Yugabyte-compatible SQL engine in Docker; Meko live publish/search was verified separately with real MCP credentials.\n"
+}

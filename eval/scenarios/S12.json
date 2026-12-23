@@ -1,0 +1,70 @@
+{
+  "id": "S12",
+  "title": "Invalidation marks directly dependent artifact stale and run tainted",
+  "keys": [
+    "api:auth/token-format",
+    "code:auth/middleware"
+  ],
+  "seed": [
+    {
+      "ref": "v1",
+      "key": "api:auth/token-format",
+      "text": "Auth uses JWT",
+      "source": "mem-1"
+    }
+  ],
+  "steps": [
+    {
+      "op": "start",
+      "run": "r1",
+      "agent": "A"
+    },
+    {
+      "op": "search",
+      "run": "r1",
+      "returns": [
+        "mem-1"
+      ]
+    },
+    {
+      "op": "commit",
+      "run": "r1",
+      "depends_on": [
+        "v1"
+      ],
+      "writes": [
+        {
+          "ref": "mw1",
+          "key": "code:auth/middleware",
+          "expected": null
+        }
+      ],
+      "artifacts": [
+        {
+          "ref": "a1",
+          "path": "middleware.py"
+        }
+      ],
+      "expect": "committed"
+    },
+    {
+      "op": "invalidate",
+      "version": "v1",
+      "reason": "JWT not revocable"
+    }
+  ],
+  "expected_final": {
+    "active_versions": [
+      "mw1"
+    ],
+    "quarantined_versions": [
+      "v1"
+    ],
+    "stale_artifacts": [
+      "a1"
+    ],
+    "tainted_runs": [
+      "r1"
+    ]
+  }
+}

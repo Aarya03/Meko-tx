@@ -1,0 +1,73 @@
+{
+  "id": "S11",
+  "title": "Fetched memory only for logging; unrelated commit succeeds",
+  "keys": [
+    "code:cache",
+    "doc:notes"
+  ],
+  "seed": [
+    {
+      "ref": "vc",
+      "key": "code:cache",
+      "text": "cache v1",
+      "source": "mem-cache"
+    },
+    {
+      "ref": "vn",
+      "key": "doc:notes",
+      "text": "notes v1",
+      "source": "mem-notes"
+    }
+  ],
+  "steps": [
+    {
+      "op": "start",
+      "run": "r1",
+      "agent": "A"
+    },
+    {
+      "op": "search",
+      "run": "r1",
+      "returns": [
+        "mem-cache"
+      ]
+    },
+    {
+      "op": "search",
+      "run": "r1",
+      "returns": [
+        "mem-notes"
+      ]
+    },
+    {
+      "op": "commit",
+      "run": "r1",
+      "depends_on": [
+        "vn"
+      ],
+      "writes": [
+        {
+          "ref": "vn2",
+          "key": "doc:notes",
+          "expected": "vn"
+        }
+      ],
+      "artifacts": [
+        {
+          "ref": "a1",
+          "path": "notes.md"
+        }
+      ],
+      "expect": "committed"
+    }
+  ],
+  "expected_final": {
+    "active_versions": [
+      "vc",
+      "vn2"
+    ],
+    "active_artifacts": [
+      "a1"
+    ]
+  }
+}

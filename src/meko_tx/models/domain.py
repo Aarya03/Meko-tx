@@ -1,0 +1,71 @@
+"""Domain enums and core types.
+
+These values mirror the v3 functional spec's data model and are used across
+DB rows, API schemas, and service logic.
+"""
+
+from __future__ import annotations
+
+from enum import StrEnum
+
+
+class RunStatus(StrEnum):
+    RUNNING = "RUNNING"
+    COMMITTED = "COMMITTED"
+    CONFLICTED = "CONFLICTED"
+    TAINTED = "TAINTED"
+    ABORTED = "ABORTED"
+
+
+class VersionStatus(StrEnum):
+    ACTIVE = "ACTIVE"
+    SUPERSEDED = "SUPERSEDED"
+    QUARANTINED = "QUARANTINED"
+
+
+class ArtifactStatus(StrEnum):
+    ACTIVE = "ACTIVE"
+    STALE = "STALE"
+
+
+class SourceType(StrEnum):
+    MEMORY = "MEMORY"
+    DOCUMENT = "DOCUMENT"
+    MESSAGE = "MESSAGE"
+
+
+class LineageNodeType(StrEnum):
+    ENTITY_VERSION = "ENTITY_VERSION"
+    ARTIFACT = "ARTIFACT"
+
+
+class OutboxStatus(StrEnum):
+    PENDING = "PENDING"
+    PUBLISHED = "PUBLISHED"
+    FAILED = "FAILED"
+
+
+class AuditEventType(StrEnum):
+    RUN_STARTED = "RUN_STARTED"
+    CONTEXT_SEARCHED = "CONTEXT_SEARCHED"
+    COMMIT_ACCEPTED = "COMMIT_ACCEPTED"
+    COMMIT_CONFLICTED = "COMMIT_CONFLICTED"
+    COMMIT_REJECTED = "COMMIT_REJECTED"
+    VERSION_INVALIDATED = "VERSION_INVALIDATED"
+    IMPACT_COMPUTED = "IMPACT_COMPUTED"
+    COMMIT_PUBLISHED = "COMMIT_PUBLISHED"
+    LESSON_PUBLISHED = "LESSON_PUBLISHED"
+    LESSON_PUBLISH_FAILED = "LESSON_PUBLISH_FAILED"
+
+
+# Conflict / rejection reason codes (stable, machine-readable).
+class ConflictCode(StrEnum):
+    RUN_NOT_RUNNING = "RUN_NOT_RUNNING"
+    EXPECTED_VERSION_NOT_ACTIVE = "EXPECTED_VERSION_NOT_ACTIVE"
+    DEPENDED_VERSION_NOT_ACTIVE = "DEPENDED_VERSION_NOT_ACTIVE"
+    DEPENDED_VERSION_NOT_READ = "DEPENDED_VERSION_NOT_READ"
+    UNMAPPED_SOURCE = "UNMAPPED_SOURCE"
+    UNKNOWN_ENTITY_KEY = "UNKNOWN_ENTITY_KEY"
+    IDEMPOTENCY_KEY_REUSED_WITH_DIFFERENT_PAYLOAD = (
+        "IDEMPOTENCY_KEY_REUSED_WITH_DIFFERENT_PAYLOAD"
+    )

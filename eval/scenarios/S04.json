@@ -1,0 +1,85 @@
+{
+  "id": "S04",
+  "title": "Artifact publish blocked because dependency was corrected",
+  "keys": [
+    "prompt:deploy/checklist",
+    "code:deploy/script"
+  ],
+  "seed": [
+    {
+      "ref": "v1",
+      "key": "prompt:deploy/checklist",
+      "text": "use rsync",
+      "source": "mem-d1"
+    }
+  ],
+  "steps": [
+    {
+      "op": "start",
+      "run": "r1",
+      "agent": "A"
+    },
+    {
+      "op": "search",
+      "run": "r1",
+      "returns": [
+        "mem-d1"
+      ]
+    },
+    {
+      "op": "commit",
+      "run": "r1",
+      "depends_on": [
+        "v1"
+      ],
+      "writes": [
+        {
+          "ref": "v2",
+          "key": "prompt:deploy/checklist",
+          "expected": "v1"
+        }
+      ],
+      "artifacts": [],
+      "expect": "committed"
+    },
+    {
+      "op": "start",
+      "run": "r2",
+      "agent": "B"
+    },
+    {
+      "op": "search",
+      "run": "r2",
+      "returns": [
+        "mem-d1"
+      ]
+    },
+    {
+      "op": "commit",
+      "run": "r2",
+      "depends_on": [
+        "v1"
+      ],
+      "writes": [
+        {
+          "ref": "d1",
+          "key": "code:deploy/script",
+          "expected": null
+        }
+      ],
+      "artifacts": [
+        {
+          "ref": "a1",
+          "path": "deploy.sh"
+        }
+      ],
+      "expect": "conflicted"
+    }
+  ],
+  "expected_final": {
+    "active_versions": [
+      "v2"
+    ],
+    "quarantined_versions": []
+  }
+}

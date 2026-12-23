@@ -1,0 +1,100 @@
+{
+  "id": "S08",
+  "title": "Same file area modeled as different entity keys - both succeed",
+  "keys": [
+    "code:app/imports",
+    "code:app/routes"
+  ],
+  "seed": [
+    {
+      "ref": "v1",
+      "key": "code:app/imports",
+      "text": "imports v1",
+      "source": "mem-h1"
+    },
+    {
+      "ref": "v2",
+      "key": "code:app/routes",
+      "text": "routes v1",
+      "source": "mem-h2"
+    }
+  ],
+  "steps": [
+    {
+      "op": "start",
+      "run": "r1",
+      "agent": "A"
+    },
+    {
+      "op": "search",
+      "run": "r1",
+      "returns": [
+        "mem-h1"
+      ]
+    },
+    {
+      "op": "start",
+      "run": "r2",
+      "agent": "B"
+    },
+    {
+      "op": "search",
+      "run": "r2",
+      "returns": [
+        "mem-h2"
+      ]
+    },
+    {
+      "op": "commit",
+      "run": "r1",
+      "depends_on": [
+        "v1"
+      ],
+      "writes": [
+        {
+          "ref": "v1b",
+          "key": "code:app/imports",
+          "expected": "v1"
+        }
+      ],
+      "artifacts": [
+        {
+          "ref": "a1",
+          "path": "app_imports.py"
+        }
+      ],
+      "expect": "committed"
+    },
+    {
+      "op": "commit",
+      "run": "r2",
+      "depends_on": [
+        "v2"
+      ],
+      "writes": [
+        {
+          "ref": "v2b",
+          "key": "code:app/routes",
+          "expected": "v2"
+        }
+      ],
+      "artifacts": [
+        {
+          "ref": "a2",
+          "path": "app_routes.py"
+        }
+      ],
+      "expect": "committed"
+    }
+  ],
+  "expected_final": {
+    "active_versions": [
+      "v1b",
+      "v2b"
+    ],
+    "active_artifacts": [
+      "a1",
+      "a2"
+    ]
+  }
+}

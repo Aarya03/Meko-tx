@@ -1,0 +1,113 @@
+{
+  "id": "S03",
+  "title": "Commit depending on two keys conflicts when one key changed first",
+  "keys": [
+    "config:feature_flag",
+    "code:billing/limits"
+  ],
+  "seed": [
+    {
+      "ref": "vA",
+      "key": "config:feature_flag",
+      "text": "flag=off",
+      "source": "mem-A"
+    },
+    {
+      "ref": "vB",
+      "key": "code:billing/limits",
+      "text": "limit=100",
+      "source": "mem-B"
+    }
+  ],
+  "steps": [
+    {
+      "op": "start",
+      "run": "r1",
+      "agent": "A"
+    },
+    {
+      "op": "search",
+      "run": "r1",
+      "returns": [
+        "mem-A"
+      ]
+    },
+    {
+      "op": "search",
+      "run": "r1",
+      "returns": [
+        "mem-B"
+      ]
+    },
+    {
+      "op": "start",
+      "run": "r2",
+      "agent": "B"
+    },
+    {
+      "op": "search",
+      "run": "r2",
+      "returns": [
+        "mem-A"
+      ]
+    },
+    {
+      "op": "commit",
+      "run": "r2",
+      "depends_on": [
+        "vA"
+      ],
+      "writes": [
+        {
+          "ref": "vA2",
+          "key": "config:feature_flag",
+          "expected": "vA"
+        }
+      ],
+      "artifacts": [
+        {
+          "ref": "a2",
+          "path": "flag.py"
+        }
+      ],
+      "expect": "committed"
+    },
+    {
+      "op": "commit",
+      "run": "r1",
+      "depends_on": [
+        "vA",
+        "vB"
+      ],
+      "writes": [
+        {
+          "ref": "vA3",
+          "key": "config:feature_flag",
+          "expected": "vA"
+        },
+        {
+          "ref": "vB2",
+          "key": "code:billing/limits",
+          "expected": "vB"
+        }
+      ],
+      "artifacts": [
+        {
+          "ref": "a1",
+          "path": "billing.py"
+        }
+      ],
+      "expect": "conflicted"
+    }
+  ],
+  "expected_final": {
+    "active_versions": [
+      "vA2",
+      "vB"
+    ],
+    "stale_artifacts": [],
+    "active_artifacts": [
+      "a2"
+    ]
+  }
+}
